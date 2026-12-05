@@ -36,6 +36,7 @@ jobs:
   validate:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       # Atlas needs Node 22 or later and this job runs on Node 20, so the
@@ -69,6 +70,7 @@ jobs:
   dep-audit:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -80,6 +82,7 @@ jobs:
   ecosystem:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Registry
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
