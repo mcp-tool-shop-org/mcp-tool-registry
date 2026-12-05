@@ -33,11 +33,11 @@
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "d20aba962b0f575e254d3b5af5af989a4b50c4f66337b0516cf422dd24f31b2e",
+          "hash": "7ef4c893a417f7d2dd55d6bc2832205b73b8eb8b20158d4d9b068e798484c906",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "f22ed79c8e0d83f353334273aba7d085f2754096de5e5976743bd329d2b231bd",
+          "hash": "9f1f1a632580d640de250462c80265707df2bf83b8a1f7ffb0c975221a7302d8",
           "path": ".github/workflows/operations.yml"
         },
         {
@@ -441,11 +441,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "507bb96f70e5354243daff9ab05a42c3c526e03a9b7a3825fd5f25b5af91b6cd",
+          "hash": "e9b6385ceba6901feab225523e203c9fcff9648d38e3d794f52db160bd61baf7",
           "path": "package-lock.json"
         },
         {
-          "hash": "9867bba176d0f122cf8b69ab57f22bdec48cb4a832faa17e806000f3debc11a3",
+          "hash": "27027ad9a2fd7a24b874d1c7bcdd7017655f8e700bafb32aae95c74e357d733f",
           "path": "package.json"
         },
         {
@@ -816,7 +816,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -2472,7 +2472,7 @@
   "edges": [],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "8ca0d25287598ba8bb0f41daf94c68fe311dbc28",
+    "commit": "b73c1f2d4018641a14b4b2612be27465467ed4c4",
     "tracked": 105
   },
   "landings": [
