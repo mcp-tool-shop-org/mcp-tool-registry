@@ -1,14 +1,14 @@
 # mcp-tool-registry: how it works
 
-Mapped at 2026-12-05 from commit b73c1f2 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit eb5614c by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly JavaScript (17 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Operations each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.
 
-## What changed since 2026-11-11 (8ca0d25)
+## What changed since 2026-12-05 (b73c1f2)
 
-Nothing structural changed since 2026-11-11; 5 files changed content.
+Nothing structural changed since 2026-12-05; 1 file changed content.
 
 ## What comes in
 
@@ -86,7 +86,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, .husky/, assets/, curation/, docs/, fixtures/, schema/ and site/. Nothing in this repository writes to them.
+People write .github/, .husky/, docs/ and site/. Nothing in this repository writes to them. The data in assets/, curation/, fixtures/ and schema/ is written by no code in this repository.
 
 ## Where to start
 
