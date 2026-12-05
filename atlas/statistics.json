@@ -217,9 +217,14 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 5,
-        "lines": 18,
+        "commits": 6,
+        "lines": 20,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": ".github/workflows/operations.yml"
       },
       {
         "commits": 1,
@@ -237,8 +242,8 @@
         "path": ".prettierignore"
       },
       {
-        "commits": 4,
-        "lines": 254,
+        "commits": 5,
+        "lines": 260,
         "path": "atlas/README.md"
       },
       {
@@ -247,18 +252,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 1189,
+        "commits": 5,
+        "lines": 1201,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 737,
+        "commits": 5,
+        "lines": 779,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 4773,
+        "commits": 5,
+        "lines": 4785,
         "path": "atlas/structure.json"
       },
       {
@@ -352,9 +357,17 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:08:45.588Z",
+  "generatedAt": "2026-12-05T19:22:56.186Z",
   "generatedFrom": {
-    "commit": "b73c1f2d4018641a14b4b2612be27465467ed4c4"
+    "commit": "eb5614cd30631891d115255bfc25a0eb0ae2ef57"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [],
   "parameters": {
@@ -367,16 +380,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-01T06:04:08-05:00",
+    "headDate": "2026-12-05T14:09:39-05:00",
     "inScopeFiles": 110,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 16,
+    "qualifyingCommits": 17,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T11:04:08.000Z",
+    "since": "2026-06-08T19:09:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
