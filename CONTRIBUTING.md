@@ -86,7 +86,7 @@ If you are modifying the schema itself (e.g., adding required fields):
 3. **Validate the schema locally:**
 
    ```bash
-   npx ajv validate -s schema/registry.schema.json -d registry.json
+   npm run validate
    ```
 
 4. **Submit a pull request** with your changes.
