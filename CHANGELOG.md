@@ -2,6 +2,22 @@
 
 All notable changes to the MCP Tool Registry will be documented in this file.
 
+## [1.1.6] - 2026-12-08
+
+### Added
+
+- OpenSSF Scorecard workflow (`scorecard.yml`) and Best Practices passing badge
+- Property-based fuzz test suite (`tests/fuzz.property.test.js`) with `fast-check` and ESLint configuration (`eslint.config.mjs`)
+
+### Changed
+
+- Hardened CI/CD, Pages, Operations, and Publish workflows with explicit least-privilege permissions, timeouts, concurrency controls, and Sigstore/SLSA provenance release sealing
+- Hardened registry scripts against prototype pollution and strict lint rules
+
+### Fixed
+
+- Remediated transitive `glob` advisory (`GHSA-c6wh-w8c3-cv3g`) by removing unused `ajv-cli` and updated dev dependencies (`prettier`, `lint-staged`, `site` lockfile)
+
 ## [1.1.5] - 2026-03-25
 
 ### Added
