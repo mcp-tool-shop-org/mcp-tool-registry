@@ -9,10 +9,6 @@
       "externals": 0,
       "files": [
         {
-          "hash": "09ce0f661e25d08019c395e471548ad0095ec6e2e368d4fa87d3f64f37613420",
-          "path": ".github/CODEOWNERS"
-        },
-        {
           "hash": "53a395fd37f87980e212c2328f1fd10a20633ade422a9a32755c63efd0d5ba18",
           "path": ".github/ISSUE_TEMPLATE/add_tool.md"
         },
@@ -25,7 +21,7 @@
           "path": ".github/ISSUE_TEMPLATE/submit-tool.yml"
         },
         {
-          "hash": "2499f04cb2f7f003098dbb9a9b5e03fa21cdf0ecfb34d90cd8ab1c98d6f6652f",
+          "hash": "581d278b4449324b62a6c255c72e1fea88786cd260aa2aaa0282fa48eb8f1cff",
           "path": ".github/dependabot.yml"
         },
         {
@@ -33,20 +29,24 @@
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "8cdbecce845cfa81aa045310c6b23a6d25e50f42488e4a6feb42f530cfe46dee",
+          "hash": "a08b0e7a9a49b505fdce4388e9451669a2ce0881e9eae1fb6297bea0775babad",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "9f1f1a632580d640de250462c80265707df2bf83b8a1f7ffb0c975221a7302d8",
+          "hash": "5c85dd49dcd5e39219b72770724478db0c5599a74ddf9a14655e28941173c043",
           "path": ".github/workflows/operations.yml"
         },
         {
-          "hash": "456f49e0eb4902f6408538e0f500e92b8a3fb2db25eb2eb0c28f17365ba20ced",
+          "hash": "6dffa59ddc5666cf7094ea2b0854cc080cdcb2ff79008ed5e7fa8176d4c246da",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "0db8ed5d01de42c81ea820c3db1d18606579eddff30c5cb04699a83a00667a0a",
+          "hash": "792e604bf06f9d52489a35cd9d1801770c8943cd96a4235c38cf2b137cb15044",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "c80a85a6da2daea2ce58dc02266817e48f6331954eef81a8950b44dafc8b424f",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -369,7 +369,7 @@
           "path": "CODE_OF_CONDUCT.md"
         },
         {
-          "hash": "5a812a3deab0bf3980edb064d0146b60a3e531d974392ae9f1c42062c1fd26b5",
+          "hash": "7a07fd8ee58339b64d0fd532df571a5b906844a7f2438ebe371afa215ddd5956",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -393,7 +393,7 @@
           "path": "README.fr.md"
         },
         {
-          "hash": "93361198ed9a8177d8b8c674ba52857ad7d085ab6957890a346963631040530d",
+          "hash": "611879a30756b5ecb31187ba2caa98a03fe48cbdbf0ce74175c4fa9bd1e36ff0",
           "path": "README.hi.md"
         },
         {
@@ -405,7 +405,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "f6bf08b31630d19d2738baaffadda07b6128ac4d6f3366b8c02209e1eebdfaae",
+          "hash": "f01b7524ab8809f540bc1a37f67d07486c1cfda52854d1b8e79cf80f231943a2",
           "path": "README.md"
         },
         {
@@ -421,7 +421,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "3fe78241e4f717ad2f9f8243b1cf76f0251be5b48a3f468161fcd53c9dd51169",
+          "hash": "38922e9b08548021af77ac9e3de79d2e9a1c0272f121c115d122a46cc5427c28",
           "path": "SECURITY.md"
         },
         {
@@ -433,6 +433,46 @@
           "path": "START_HERE.md"
         },
         {
+          "hash": "84f5fb7675b33892ec00984506f8193de6505996b390bac8d299daef60a45ca0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40eslint/js",
+              "specifier": "@eslint/js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/globals",
+              "specifier": "globals",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40eslint/js"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/globals"
+            }
+          ],
+          "path": "eslint.config.mjs"
+        },
+        {
           "hash": "869cf5f4bb62d61bfa5aab81b7a06e06bb3bbf59d097545d0b862416c78fbd9b",
           "path": "logo.jpg"
         },
@@ -441,11 +481,11 @@
           "path": "logo.png"
         },
         {
-          "hash": "e9b6385ceba6901feab225523e203c9fcff9648d38e3d794f52db160bd61baf7",
+          "hash": "39c4ad47cd429c35cebd84c7132b7469d669edc5ac15a79051d5d82aedfeb700",
           "path": "package-lock.json"
         },
         {
-          "hash": "27027ad9a2fd7a24b874d1c7bcdd7017655f8e700bafb32aae95c74e357d733f",
+          "hash": "b885e6f5249174d6664d7472853eac9fcb6c23a90c823cbbd9cf25186516888d",
           "path": "package.json"
         },
         {
@@ -493,7 +533,7 @@
     },
     {
       "dynamicReads": 2,
-      "dynamicSpawns": 1,
+      "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
@@ -502,43 +542,52 @@
         {
           "entry": "buildBundles",
           "entryRule": 1,
+          "exports": [
+            "evaluateBundleRules"
+          ],
           "failurePaths": [
             {
               "in": "buildBundles",
               "kind": "catch",
-              "line": 103
+              "line": 108
             }
           ],
-          "hash": "69c76424248753d73703164a7636103e3449d5cfd9db910bde11a6a297083ec1",
+          "hash": "17f9b63eaad4cd09c9aecf2af11086bfd346a42a12dc69b51df46d3529e2dbd4",
           "path": "scripts/build-bundles.mjs",
           "sequences": []
         },
         {
           "entry": "buildDerived",
           "entryRule": 1,
+          "exports": [
+            "buildCapabilitiesMap",
+            "buildIndexEntries",
+            "canonicalizeFeatured",
+            "tokenize"
+          ],
           "failurePaths": [
             {
               "in": "buildDerived",
               "kind": "catch",
-              "line": 32
+              "line": 149
             },
             {
               "in": "buildDerived",
               "kind": "catch",
-              "line": 45
+              "line": 162
             },
             {
               "in": "buildDerived",
               "kind": "catch",
-              "line": 128
+              "line": 207
             },
             {
               "in": "buildDerived",
               "kind": "catch",
-              "line": 262
+              "line": 275
             }
           ],
-          "hash": "930928f15058d1a755fcac2940ab0dfcf564f65284a2e6469e203c5de6726442",
+          "hash": "824f4b5a4041cf8a237b30d4ff7671a6013dc46218a9b170acc4e44833fc44b5",
           "path": "scripts/build-derived.mjs",
           "sequences": []
         },
@@ -549,25 +598,20 @@
             {
               "in": "buildSite",
               "kind": "catch",
-              "line": 42
+              "line": 30
             },
             {
               "in": "buildSite",
               "kind": "catch",
-              "line": 52
+              "line": 45
             },
             {
               "in": "buildSite",
               "kind": "catch",
-              "line": 67
-            },
-            {
-              "in": "buildSite",
-              "kind": "catch",
-              "line": 72
+              "line": 50
             }
           ],
-          "hash": "7a6eb7233b89aad80074cc3071608cb2787bee9a3ba279c80fa0703a2287f69c",
+          "hash": "a2fb7eb83a05a48ac65c7de7c5f43f283f7d2b208da5a71bf1a7a9dcf046064a",
           "path": "scripts/build-site.mjs",
           "sequences": []
         },
@@ -585,14 +629,18 @@
         {
           "entry": "generateHealthReport",
           "entryRule": 1,
+          "exports": [
+            "computeHealthReport",
+            "evaluateSloGates"
+          ],
           "failurePaths": [
             {
               "in": "generateHealthReport",
               "kind": "catch",
-              "line": 228
+              "line": 254
             }
           ],
-          "hash": "3a2028ce9ac51268f06d69bf0f37883da2b0f4b0ea2d0ea7edbb16c7c3449041",
+          "hash": "4e4f22c98ff2c8296116a4d9fcce8d5bd5451a5e3eec422403611fc6e1485599",
           "importNames": [
             {
               "form": "import",
@@ -619,67 +667,94 @@
         {
           "entry": "main",
           "entryRule": 1,
+          "exports": [
+            "applySubmission",
+            "normalizeSubmission"
+          ],
           "failurePaths": [
             {
-              "in": "main",
+              "in": "normalizeSubmission",
               "kind": "throw",
-              "line": 20
+              "line": 22
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "throw",
+              "line": 27
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "throw",
+              "line": 37
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "catch",
+              "line": 63
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "throw",
+              "line": 64
+            },
+            {
+              "in": "normalizeSubmission",
+              "kind": "throw",
+              "line": 71
             },
             {
               "in": "main",
               "kind": "throw",
-              "line": 28
-            },
-            {
-              "in": "main",
-              "kind": "throw",
-              "line": 31
+              "line": 116
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 55
-            },
-            {
-              "in": "main",
-              "kind": "throw",
-              "line": 56
-            },
-            {
-              "in": "main",
-              "kind": "catch",
-              "line": 103
+              "line": 137
             }
           ],
-          "hash": "6e950a4d793a406c6c5958e1c3e7b8a0f0e4d89a6a216ea9dda464f264f2a0ab",
+          "hash": "82f0aa50d0985497a8f41343f1dd672ea818cb473f71f68a8704a052468f90ad",
           "path": "scripts/patch-registry.mjs",
           "sequences": []
         },
         {
           "entry": "checkPolicy",
           "entryRule": 1,
+          "exports": [
+            "checkRegistryPolicy",
+            "checkToolPolicy"
+          ],
           "failurePaths": [
             {
               "in": "checkPolicy",
               "kind": "catch",
-              "line": 132
+              "line": 149
             }
           ],
-          "hash": "ba00bf3f038a7137460f403c5f8148c72f27109e833cc69145316f16f3d5585e",
+          "hash": "a03a6b0445a08583dabb27da50d27a3424afe8c4921a228e9b54b7fef5595143",
           "path": "scripts/policy-check.mjs",
           "sequences": []
         },
         {
           "entry": "main",
           "entryRule": 1,
+          "exports": [
+            "parseArgs",
+            "queryIndex"
+          ],
           "failurePaths": [
             {
               "in": "main",
               "kind": "catch",
-              "line": 185
+              "line": 200
             }
           ],
-          "hash": "7d0e6b4f335d2b0d8ee07fc6fb6e7718fdbe06fdae16f1ed5f7ce0dfc33ac6d6",
+          "hash": "9bc4d37aeb0615cdb370820f35ca297cd5ce958392f9e3cb7321d8698980afe0",
           "path": "scripts/query.mjs",
           "sequences": []
         },
@@ -690,19 +765,19 @@
             {
               "in": "runGh",
               "kind": "catch",
-              "line": 20
+              "line": 29
             },
             {
               "in": "runGh",
               "kind": "throw",
-              "line": 22
+              "line": 31
             },
             {
               "kind": "catch",
-              "line": 77
+              "line": 108
             }
           ],
-          "hash": "a7610fa31bd321a9f66f544ab080b92d58664b6550cd421f8b3e78dbbc86decf",
+          "hash": "0b05109ef5b5d049b8004239adda3721ffb1f352b0e123f619f2f77b59f7365f",
           "path": "scripts/submission-guard.mjs",
           "sequences": []
         },
@@ -791,39 +866,37 @@
         {
           "entry": "validate",
           "entryRule": 1,
+          "exports": [
+            "validateRegistryData"
+          ],
           "failurePaths": [
             {
               "in": "validate",
               "kind": "catch",
-              "line": 56
+              "line": 126
             },
             {
               "in": "validate",
               "kind": "throw",
-              "line": 60
+              "line": 130
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 122
+              "line": 146
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 155
+              "line": 187
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 176
-            },
-            {
-              "in": "validate",
-              "kind": "catch",
-              "line": 185
+              "line": 196
             }
           ],
-          "hash": "7a4b34a82442d1ac9c8ad4bd4d0bfdfdb281462c2b2c70639fcf75c72b0be394",
+          "hash": "1babf9cef9b612a4e4e191c12c35c1ed72e0bf85d3f1f443f49fb0e75aa0dce2",
           "importNames": [
             {
               "form": "import",
@@ -874,15 +947,15 @@
             {
               "in": "verifyPack",
               "kind": "throw",
-              "line": 20
+              "line": 19
             },
             {
               "in": "verifyPack",
               "kind": "catch",
-              "line": 52
+              "line": 51
             }
           ],
-          "hash": "248d31c0e9c11aa1c2fba48f82b89ebf9f1c28eafdf9151294d9428db9977492",
+          "hash": "654196e216736deeef4570d7e3af25a161a4ad61d143cc7118d08f019f17b8b0",
           "path": "scripts/verify-pack.mjs",
           "sequences": []
         }
@@ -895,20 +968,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 3,
+          "reads": 2,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 3,
+      "outsideReads": 2,
       "role": "code",
       "testRunners": [
-        "node"
+        "node",
+        "node --test"
       ],
-      "testedBy": 1,
-      "testedThroughSpawn": true,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -1206,6 +1279,53 @@
       "externals": 0,
       "files": [
         {
+          "hash": "11aaf0e89ac016844e447eae544955372cc538978d395aaae74519dee384feb8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "scripts/validate.mjs",
+            "scripts/policy-check.mjs",
+            "scripts/build-derived.mjs",
+            "scripts/health-report.mjs",
+            "scripts/query.mjs",
+            "scripts/patch-registry.mjs",
+            "scripts/build-bundles.mjs"
+          ],
+          "importsFiles": [
+            "scripts/build-bundles.mjs",
+            "scripts/build-derived.mjs",
+            "scripts/health-report.mjs",
+            "scripts/patch-registry.mjs",
+            "scripts/policy-check.mjs",
+            "scripts/query.mjs",
+            "scripts/validate.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            }
+          ],
+          "path": "tests/fuzz.property.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+          "path": "tests/package.json"
+        },
+        {
           "hash": "3a7530a486afb154c0540fc926035e50d661a83aed250c7f54b6015fa0f773d2",
           "path": "tests/registry-integrity.test.mjs",
           "testFramework": "node --test"
@@ -1236,7 +1356,8 @@
       "origin": "authored",
       "role": "test",
       "testRunners": [
-        "node"
+        "node",
+        "node --test"
       ],
       "testedBy": 0,
       "unresolvedSites": 0
@@ -1244,7 +1365,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -1253,6 +1374,14 @@
             "npx"
           ],
           "step": "Atlas check"
+        },
+        {
+          "dir": "",
+          "job": "validate",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
         },
         {
           "dir": "",
@@ -1316,7 +1445,15 @@
           "programs": [
             "npm"
           ],
-          "step": "2"
+          "step": "Audit root dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "dep-audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
         },
         {
           "dir": "",
@@ -1377,20 +1514,9 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "Set up Node for the Atlas check",
+              "step": "Setup Node",
               "uses": "actions/setup-node",
               "version": "22"
-            },
-            {
-              "ranges": [
-                {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
-                }
-              ],
-              "step": "3",
-              "uses": "actions/setup-node",
-              "version": "20"
             }
           ]
         },
@@ -1413,13 +1539,13 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
         },
@@ -1442,24 +1568,15 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
-        }
-      ],
-      "landingGates": [
-        {
-          "target": "bundles/*.json",
-          "when": {
-            "byHand": true,
-            "event": "schedule"
-          }
         }
       ],
       "landings": [
@@ -1479,21 +1596,28 @@
         }
       ],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "programs": [
         "git"
       ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
           "depth": 0,
-          "files": 7
+          "files": 13
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 1
+          "files": 4
         }
       ],
       "readers": [
@@ -1532,12 +1656,6 @@
           "call": "literal",
           "confidence": "ast",
           "target": "dist/derived.meta.json"
-        },
-        {
-          "by": "scripts/build-site.mjs",
-          "call": "readFile",
-          "confidence": "ast",
-          "target": "dist/featured.json"
         },
         {
           "by": "scripts/verify-exports.js",
@@ -1610,6 +1728,31 @@
       ],
       "runs": [
         {
+          "job": "validate",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "directory": true,
+          "job": "validate",
+          "matched": true,
+          "path": "scripts/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
           "job": "ecosystem",
           "path": "scripts/build-bundles.mjs",
           "runKind": "executes",
@@ -1649,9 +1792,29 @@
         },
         {
           "job": "validate",
+          "path": "scripts/policy-check.mjs",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "job": "validate",
           "path": "scripts/query.mjs",
           "runKind": "executes",
           "via": "tests/search.test.mjs",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "job": "validate",
+          "path": "scripts/test-compat.mjs",
+          "runKind": "executes",
           "when": {
             "except": [
               "schedule"
@@ -1679,6 +1842,39 @@
           }
         },
         {
+          "directory": true,
+          "job": "validate",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "job": "validate",
+          "path": "tests/fuzz.property.test.js",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "job": "validate",
+          "path": "tests/registry-integrity.test.mjs",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
           "job": "validate",
           "path": "tests/search.test.mjs",
           "runKind": "executes",
@@ -1687,9 +1883,19 @@
               "schedule"
             ]
           }
+        },
+        {
+          "job": "validate",
+          "path": "tests/site-smoke.mjs",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
         }
       ],
-      "runsCount": 8,
+      "runsCount": 16,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1706,10 +1912,39 @@
         {
           "files": 1,
           "job": "validate",
+          "runner": "node --test",
+          "step": "6",
+          "through": [
+            "npm test",
+            "npm run test:unit"
+          ]
+        },
+        {
+          "files": 1,
+          "job": "validate",
+          "runner": "node --test",
+          "step": "6",
+          "through": [
+            "npm test",
+            "npm run test:fuzz"
+          ]
+        },
+        {
+          "files": 1,
+          "job": "validate",
           "runner": "node",
           "step": "8",
           "through": [
             "npm run test:search"
+          ]
+        },
+        {
+          "files": 1,
+          "job": "validate",
+          "runner": "node",
+          "step": "9",
+          "through": [
+            "npm run test:site"
           ]
         }
       ],
@@ -1720,6 +1955,7 @@
             ".github/workflows/**",
             "atlas/**",
             "bundles/**",
+            "eslint.config.mjs",
             "package-lock.json",
             "package.json",
             "registry.json",
@@ -1737,6 +1973,7 @@
             ".github/workflows/**",
             "atlas/**",
             "bundles/**",
+            "eslint.config.mjs",
             "package-lock.json",
             "package.json",
             "registry.json",
@@ -1826,7 +2063,11 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "npm"
+            "1",
+            "echo",
+            "node",
+            "npm",
+            "sed"
           ],
           "step": "Publish to npm"
         },
@@ -1853,6 +2094,14 @@
             "node"
           ],
           "step": "Patch Registry"
+        },
+        {
+          "dir": "",
+          "job": "create-submission-pr",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install Dependencies"
         },
         {
           "dir": "",
@@ -1934,13 +2183,13 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
         },
@@ -1963,13 +2212,13 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "24"
             }
           ]
         },
@@ -1992,13 +2241,13 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
         }
@@ -2066,7 +2315,12 @@
         "dist/registry.llms.txt",
         "registry.json"
       ],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "publish",
+          "path": "package.json"
+        }
+      ],
       "name": "Operations",
       "permissions": [
         "contents:read",
@@ -2076,6 +2330,7 @@
         "pull-requests:write"
       ],
       "programs": [
+        "gh",
         "git"
       ],
       "pushes": false,
@@ -2115,12 +2370,6 @@
           "call": "literal",
           "confidence": "ast",
           "target": "dist/derived.meta.json"
-        },
-        {
-          "by": "scripts/build-site.mjs",
-          "call": "readFile",
-          "confidence": "ast",
-          "target": "dist/featured.json"
         },
         {
           "by": "scripts/verify-exports.js",
@@ -2392,6 +2641,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -2479,7 +2748,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -2490,6 +2759,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -2513,8 +2792,25 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo"
+          ],
+          "step": "Resolve release tag"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "node"
+          ],
+          "step": "Verify tag matches package.json version"
+        },
         {
           "dir": "",
           "job": "publish",
@@ -2529,7 +2825,7 @@
           "programs": [
             "npm"
           ],
-          "step": "3"
+          "step": "Dependency audit"
         },
         {
           "dir": "",
@@ -2537,16 +2833,42 @@
           "programs": [
             "npm"
           ],
-          "step": "4"
+          "step": "Lint, test, and build artifacts"
         },
         {
           "dir": "",
           "job": "publish",
           "programs": [
+            "1",
             "echo",
+            "npm",
+            "sed"
+          ],
+          "step": "Publish to npm with provenance"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "ls",
+            "mkdir",
             "npm"
           ],
-          "step": "Publish to npm"
+          "step": "Pack release tarball"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "mktemp",
+            "node",
+            "rm"
+          ],
+          "step": "Create draft GitHub Release with Sigstore bundle and seal"
         }
       ],
       "elsewhere": [],
@@ -2571,36 +2893,61 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
-              "step": "1",
+              "step": "Setup Node.js",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         }
       ],
       "landings": [
+        "bundles/*.json",
         "dist/REGISTRY_HEALTH.md",
+        "dist/capabilities.json",
+        "dist/derived.meta.json",
+        "dist/featured.json",
+        "dist/registry.index.json",
+        "dist/registry.llms.txt",
         "dist/registry.report.json"
       ],
       "mentions": [
         {
           "job": "publish",
-          "path": "package-lock.json"
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "publish",
+          "path": "package.json"
         }
       ],
       "name": "Publish to npm",
       "permissions": [
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
+      ],
+      "programs": [
+        "git"
       ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
+          "depth": 0,
+          "files": 13
+        },
+        {
+          "boundary": "tests",
           "depth": 0,
           "files": 4
         }
@@ -2617,6 +2964,80 @@
           "call": "literal",
           "confidence": "ast",
           "target": "dist/REGISTRY_HEALTH.md"
+        },
+        {
+          "by": "scripts/verify-exports.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "dist/capabilities.json"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "dist/capabilities.json"
+        },
+        {
+          "by": "scripts/verify-exports.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "dist/derived.meta.json"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "dist/derived.meta.json"
+        },
+        {
+          "by": "scripts/verify-exports.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "dist/featured.json"
+        },
+        {
+          "by": "scripts/query.mjs",
+          "call": "readFile",
+          "confidence": "ast",
+          "target": "dist/registry.index.json"
+        },
+        {
+          "by": "scripts/verify-exports.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "dist/registry.index.json"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "dist/registry.index.json"
+        },
+        {
+          "by": "tests/site-smoke.mjs",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "dist/registry.index.json"
+        },
+        {
+          "by": "scripts/build-site.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "target": "dist/registry.llms.txt"
+        },
+        {
+          "by": "scripts/verify-exports.js",
+          "call": "existsSync",
+          "confidence": "ast",
+          "target": "dist/registry.llms.txt"
+        },
+        {
+          "by": "tests/site-smoke.mjs",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true,
+          "target": "dist/registry.llms.txt"
         },
         {
           "by": "scripts/facets.mjs",
@@ -2640,6 +3061,31 @@
       "runs": [
         {
           "job": "publish",
+          "matched": true,
+          "path": "eslint.config.mjs",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "scripts/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "publish",
+          "path": "scripts/build-bundles.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": "scripts/build-derived.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
           "path": "scripts/health-report.mjs",
           "runKind": "executes"
         },
@@ -2657,9 +3103,32 @@
           "job": "publish",
           "path": "scripts/validate.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": "scripts/verify-pack.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "checks",
+          "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "publish",
+          "path": "tests/fuzz.property.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": "tests/registry-integrity.test.mjs",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 12,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -2680,14 +3149,36 @@
         "publishesTo": [
           "npm"
         ],
-        "releases": false
+        "releases": true
       },
       "stages": [],
+      "tests": [
+        {
+          "files": 1,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "Lint, test, and build artifacts",
+          "through": [
+            "npm test",
+            "npm run test:unit"
+          ]
+        },
+        {
+          "files": 1,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "Lint, test, and build artifacts",
+          "through": [
+            "npm test",
+            "npm run test:fuzz"
+          ]
+        }
+      ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -2695,8 +3186,78 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 14 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2774,15 +3335,26 @@
       "usesWorkflowToken": false
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "scripts"
+    }
+  ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "eb5614cd30631891d115255bfc25a0eb0ae2ef57",
-    "tracked": 105
+    "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f",
+    "tracked": 108
   },
   "landings": [
     {
       "readers": [
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
+        },
         {
           "by": "tests/registry-integrity.test.mjs",
           "call": "readFileSync",
@@ -2868,6 +3440,12 @@
           "by": "scripts/verify-pack.mjs",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/fuzz.property.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "tests/search.test.mjs",
@@ -3042,13 +3620,7 @@
       ]
     },
     {
-      "readers": [
-        {
-          "by": "scripts/build-site.mjs",
-          "call": "readFile",
-          "confidence": "ast"
-        }
-      ],
+      "readers": [],
       "target": "dist/featured.json",
       "writers": [
         {
@@ -3140,6 +3712,17 @@
     {
       "readers": [
         {
+          "by": "eslint.config.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "eslint.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/test-compat.mjs",
           "call": "readFileSync",
           "confidence": "ast"
@@ -3167,15 +3750,13 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/operations.yml",
+          "confidence": "config"
+        },
+        {
           "by": ".github/workflows/publish.yml",
           "confidence": "config"
-        }
-      ],
-      "target": "package-lock.json",
-      "writers": []
-    },
-    {
-      "readers": [
+        },
         {
           "by": "scripts/build-derived.mjs",
           "call": "readFile",
@@ -3264,7 +3845,10 @@
         {
           "by": "scripts/patch-registry.mjs",
           "confidence": "ast",
-          "stamps": true
+          "stamps": true,
+          "unless": [
+            "main"
+          ]
         }
       ]
     },
@@ -3295,6 +3879,12 @@
           "by": "scripts/verify-pack.mjs",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/fuzz.property.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "schema/registry.schema.json",
@@ -3350,6 +3940,11 @@
       "role": "installed",
       "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
       "version": "0.0.1"
+    },
+    {
+      "path": "tests/package.json",
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
     }
   ],
   "overlaps": [],
@@ -3358,20 +3953,20 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
-      "name": "ajv",
-      "purl": "pkg:npm/ajv",
-      "range": "^8.20.0",
-      "version": "8.20.0",
+      "name": "@eslint/js",
+      "purl": "pkg:npm/%40eslint/js",
+      "range": "^10.0.1",
+      "version": "10.0.1",
       "versionFrom": "package-lock.json"
     },
     {
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
-      "name": "ajv-cli",
-      "purl": "pkg:npm/ajv-cli",
-      "range": "^5.0.0",
-      "version": "5.0.0",
+      "name": "ajv",
+      "purl": "pkg:npm/ajv",
+      "range": "^8.20.0",
+      "version": "8.20.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3398,6 +3993,36 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "eslint",
+      "purl": "pkg:npm/eslint",
+      "range": "^10.16.0",
+      "version": "10.16.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "globals",
+      "purl": "pkg:npm/globals",
+      "range": "^17.15.0",
+      "version": "17.15.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "husky",
       "purl": "pkg:npm/husky",
       "range": "^9.1.7",
@@ -3410,8 +4035,8 @@
       "manifest": "package.json",
       "name": "lint-staged",
       "purl": "pkg:npm/lint-staged",
-      "range": "^17.6.0",
-      "version": "17.6.0",
+      "range": "^17.6.2",
+      "version": "17.6.3",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3420,8 +4045,8 @@
       "manifest": "package.json",
       "name": "prettier",
       "purl": "pkg:npm/prettier",
-      "range": "^3.9.9",
-      "version": "3.9.9",
+      "range": "^3.10.1",
+      "version": "3.10.2",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3492,9 +4117,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 3,
-  "testsNotRun": [
-    "tests/registry-integrity.test.mjs"
-  ],
+  "testFiles": 5,
   "unassigned": []
 }

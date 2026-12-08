@@ -15,6 +15,9 @@ on:
     types: [opened, edited]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -23,14 +26,19 @@ jobs:
   verify:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: "22"
           cache: "npm"
 
       - name: Install Dependencies
@@ -45,17 +53,20 @@ jobs:
   publish:
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-          cache: npm
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci
@@ -70,33 +81,48 @@ jobs:
         run: npm run bundles:build
 
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if npm view "@mcptoolshop/mcp-tool-registry@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "::notice::@mcptoolshop/mcp-tool-registry@${PKG_VERSION} is already published on npm; skipping publish."
+            exit 0
+          fi
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            unset NODE_AUTH_TOKEN
+            for rc in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" .npmrc; do
+              if [ -n "$rc" ] && [ -f "$rc" ]; then
+                sed -i '/_authToken/d' "$rc"
+              fi
+            done
+          fi
+          npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   create-submission-pr:
     if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'tool-submission')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: write
       issues: write
     steps:
       - name: Checkout
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: "22"
 
       - name: Parse Issue Body
         id: parse
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             // Simple parser for the specific Issue Template structure
-            const body = context.payload.issue.body;
+            const body = context.payload.issue.body || "";
 
             // Helper to extract value between headers
             const extract = (label) => {
@@ -114,8 +140,13 @@ jobs:
             const bundle = extract('Suggested Bundle \\(Optional\\)');
 
             if (!id || !name || !repo) {
-                core.setFailed('Missing required fields in issue body.');
-                return;
+              core.setFailed('Missing required fields in issue body.');
+              return;
+            }
+
+            if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
+              core.setFailed('Invalid Tool ID format.');
+              return;
             }
 
             const payload = { id, name, description, repo, install, tags, bundle };
@@ -130,33 +161,44 @@ jobs:
         run: node scripts/submission-guard.mjs
 
       - name: Create Branch
+        env:
+          TOOL_ID: ${{ steps.parse.outputs.tool_id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "tool/${{ steps.parse.outputs.tool_id }}"
+          git checkout -b "tool/${TOOL_ID}"
 
       - name: Patch Registry
         env:
           TOOL_SUBMISSION: ${{ steps.parse.outputs.payload }}
         run: node scripts/patch-registry.mjs
 
+      - name: Install Dependencies
+        run: npm ci
+
       - name: Format Code (Prettier)
         run: npm run format || true
 
       - name: Commit Changes
+        env:
+          TOOL_ID: ${{ steps.parse.outputs.tool_id }}
         run: |
           git add registry.json
-          git commit -m "feat: add/update tool ${{ steps.parse.outputs.tool_id }}" || echo "No changes to commit"
+          git commit -m "feat: add/update tool ${TOOL_ID}" || echo "No changes to commit"
 
       - name: Push Branch
-        run: git push -f origin "tool/${{ steps.parse.outputs.tool_id }}"
+        env:
+          TOOL_ID: ${{ steps.parse.outputs.tool_id }}
+        run: git push -f origin "tool/${TOOL_ID}"
 
       - name: Create Pull Request
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          TOOL_ID: ${{ steps.parse.outputs.tool_id }}
         with:
           script: |
             const { repo, owner } = context.repo;
-            const toolId = '${{ steps.parse.outputs.tool_id }}';
+            const toolId = process.env.TOOL_ID;
             const head = `tool/${toolId}`;
             const base = 'main';
 
@@ -195,5 +237,5 @@ jobs:
             // Comment on Issue
             await github.rest.issues.createComment({
               owner, repo, issue_number: context.issue.number,
-              body: `🚀 Automated PR created/updated: #${prNumber}\n\nThe system is now running validation checks on your submission.`
+              body: `Automated PR created/updated: #${prNumber}\n\nThe system is now running validation checks on your submission.`
             });

@@ -13,13 +13,23 @@
     {
       "doors": 3,
       "importedBy": [],
-      "importedByTests": [],
+      "importedByTests": [
+        "tests"
+      ],
       "kind": "part",
       "name": "scripts",
       "partLabel": "scripts"
     },
     {
-      "doors": 2,
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "root",
+      "partLabel": "the repository root"
+    },
+    {
+      "doors": 3,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
@@ -50,35 +60,103 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 4,
       "assigned": 0,
-      "changed": 1,
+      "changed": 21,
       "moved": 0,
-      "parts": 1,
-      "removed": 0,
+      "parts": 4,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "tests now imports scripts.",
+        "subjects": [
+          "tests",
+          "scripts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's pull request trigger now also names `eslint.config.mjs`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `eslint.config.mjs`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs scripts/policy-check.mjs, scripts/test-compat.mjs, tests/fuzz.property.test.js and 2 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "scripts/policy-check.mjs",
+          "scripts/test-compat.mjs",
+          "tests/fuzz.property.test.js",
+          "tests/registry-integrity.test.mjs",
+          "tests/site-smoke.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 7 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now also read by .github/workflows/publish.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/publish.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "bundles/core.json is now also read by tests/fuzz.property.test.js.",
+        "subjects": [
+          "bundles/core.json",
+          "tests/fuzz.property.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "eslint.config.mjs is now read by eslint.config.mjs.",
+        "subjects": [
+          "eslint.config.mjs",
+          "eslint.config.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
+        "sentence": "4 files added, 1 removed and 21 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b73c1f2d4018641a14b4b2612be27465467ed4c4",
-      "generatedAt": "2026-12-05T18:08:45.588Z"
+      "commit": "eb5614cd30631891d115255bfc25a0eb0ae2ef57",
+      "generatedAt": "2026-12-05T19:22:56.186Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "eb5614cd30631891d115255bfc25a0eb0ae2ef57",
+  "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly JavaScript (17 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 5 doors; CI and Operations each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.",
+  "derived": "13 parts, mostly JavaScript (19 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.",
   "doors": [
     {
       "checks": [],
@@ -98,21 +176,31 @@
           "when": "on a schedule or by hand"
         },
         {
-          "checks": [],
+          "checks": [
+            "eslint.config.mjs",
+            "scripts/",
+            "tests/"
+          ],
           "checksMore": 0,
           "lead": "except on a schedule",
           "runs": [
+            "scripts/policy-check.mjs",
             "scripts/query.mjs",
+            "scripts/test-compat.mjs",
             "scripts/validate.mjs",
             "scripts/verify-pack.mjs",
-            "tests/search.test.mjs"
+            "tests/fuzz.property.test.js",
+            "tests/registry-integrity.test.mjs",
+            "tests/search.test.mjs",
+            "tests/site-smoke.mjs"
           ],
-          "runsMore": 1,
+          "runsMore": 6,
           "when": "except on a schedule"
         }
       ],
       "id": ".github/workflows/ci.yml",
       "landings": [
+        "bundles/*.json",
         "dist/REGISTRY_HEALTH.md",
         "dist/capabilities.json",
         "dist/derived.meta.json",
@@ -121,15 +209,6 @@
         "dist/registry.llms.txt",
         "dist/registry.report.json"
       ],
-      "landingsHeld": [
-        {
-          "lead": "on a schedule or by hand",
-          "places": [
-            "bundles/*.json"
-          ],
-          "when": "on a schedule or by hand"
-        }
-      ],
       "name": "CI",
       "programs": [
         "git"
@@ -137,14 +216,19 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "scripts",
           "depth": 0,
-          "files": 7
+          "files": 13
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 1
+          "files": 4
         }
       ],
       "runs": [
@@ -156,12 +240,77 @@
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 9 paths",
-        "on a push to main touching 9 paths",
+        "on a pull request touching 10 paths",
+        "on a push to main touching 10 paths",
         "on a schedule (`0 0 * * 1`), Monday at 00:00 UTC",
         "or by hand"
       ],
       "untracked": "_site/, which is not tracked"
+    },
+    {
+      "checks": [
+        "eslint.config.mjs",
+        "scripts/",
+        "tests/"
+      ],
+      "checksCount": 3,
+      "checksMore": 0,
+      "file": ".github/workflows/publish.yml",
+      "id": ".github/workflows/publish.yml",
+      "landings": [
+        "bundles/*.json",
+        "dist/REGISTRY_HEALTH.md",
+        "dist/capabilities.json",
+        "dist/derived.meta.json",
+        "dist/featured.json",
+        "dist/registry.index.json",
+        "dist/registry.llms.txt",
+        "dist/registry.report.json"
+      ],
+      "name": "Publish to npm",
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 13
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 4
+        }
+      ],
+      "runs": [
+        "scripts/build-bundles.mjs",
+        "scripts/build-derived.mjs",
+        "scripts/health-report.mjs",
+        "scripts/policy-check.mjs",
+        "scripts/test-compat.mjs",
+        "scripts/validate.mjs",
+        "scripts/verify-pack.mjs",
+        "tests/fuzz.property.test.js",
+        "tests/registry-integrity.test.mjs"
+      ],
+      "runsCount": 9,
+      "runsMore": 6,
+      "sends": [
+        "publishes to npm",
+        "creates a GitHub release"
+      ],
+      "stages": [],
+      "triggers": [
+        "when a tag matching `v*` is pushed",
+        "or by hand"
+      ]
     },
     {
       "checks": [],
@@ -243,6 +392,7 @@
       ],
       "name": "Operations",
       "programs": [
+        "gh",
         "git"
       ],
       "pushes": false,
@@ -296,10 +446,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -308,35 +459,22 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
-      "file": ".github/workflows/publish.yml",
-      "id": ".github/workflows/publish.yml",
-      "landings": [
-        "dist/REGISTRY_HEALTH.md",
-        "dist/registry.report.json"
-      ],
-      "name": "Publish to npm",
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
       "pushes": false,
-      "reach": [
-        {
-          "boundary": "scripts",
-          "depth": 0,
-          "files": 4
-        }
-      ],
-      "runs": [
-        "scripts/health-report.mjs",
-        "scripts/policy-check.mjs",
-        "scripts/test-compat.mjs",
-        "scripts/validate.mjs"
-      ],
-      "runsCount": 4,
-      "runsMore": 1,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
       "sends": [
-        "publishes to npm"
+        "uploads a SARIF report to code scanning"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 14 * * 5`), Friday at 14:29 UTC",
         "or by hand"
       ]
     },
@@ -386,7 +524,13 @@
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
-  "edges": [],
+  "edges": [
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "scripts"
+    }
+  ],
   "engine": "1.28.0",
   "generated": [
     {
@@ -445,12 +589,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T19:22:56.186Z",
+  "generatedAt": "2026-12-08T11:35:44.468Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "3 reads go to a path their caller passes, not to this repository.",
-    "1 command is built at run time and not followed.",
+    "2 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -485,9 +628,6 @@
   ],
   "repo": "mcp-tool-shop-org/mcp-tool-registry",
   "sequences": [],
-  "spawnTested": [
-    "scripts"
-  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
@@ -497,9 +637,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 3,
+  "testFiles": 5,
   "testedBy": {
-    "scripts": 1
+    "scripts": 2
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,
@@ -509,14 +649,17 @@
       "writers": [
         "scripts/build-bundles.mjs"
       ]
+    },
+    {
+      "place": "dist/featured.json",
+      "writers": [
+        "scripts/build-derived.mjs"
+      ]
     }
   ],
   "unreadFiles": 0,
   "unreadNote": [],
   "untested": [],
-  "untestedNote": [
-    "scripts is touched by tests only through a spawn: a test runs its files as a child process.",
-    "tests/registry-integrity.test.mjs runs in no workflow."
-  ],
+  "untestedNote": [],
   "written": 9
 }

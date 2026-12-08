@@ -170,7 +170,9 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "tests"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
@@ -217,14 +219,24 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 6,
-        "lines": 20,
+        "commits": 8,
+        "lines": 25,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 7,
         "path": ".github/workflows/operations.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 1,
@@ -242,8 +254,18 @@
         "path": ".prettierignore"
       },
       {
-        "commits": 5,
-        "lines": 260,
+        "commits": 1,
+        "lines": 2,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "README.hi.md"
+      },
+      {
+        "commits": 6,
+        "lines": 268,
         "path": "atlas/README.md"
       },
       {
@@ -252,18 +274,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 1201,
+        "commits": 6,
+        "lines": 1221,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 779,
+        "commits": 6,
+        "lines": 822,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 4785,
+        "commits": 6,
+        "lines": 5250,
         "path": "atlas/structure.json"
       },
       {
@@ -317,13 +339,13 @@
         "path": "dist/registry.report.json"
       },
       {
-        "commits": 4,
-        "lines": 515,
+        "commits": 6,
+        "lines": 775,
         "path": "package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 11,
+        "commits": 4,
+        "lines": 19,
         "path": "package.json"
       },
       {
@@ -357,9 +379,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T19:22:56.186Z",
+  "generatedAt": "2026-12-08T11:35:44.468Z",
   "generatedFrom": {
-    "commit": "eb5614cd30631891d115255bfc25a0eb0ae2ef57"
+    "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -369,9 +391,80 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/README.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/page.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/statistics.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/structure.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    }
+  ],
   "parameters": {
-    "appliedChangesetLimit": 27.5,
+    "appliedChangesetLimit": 28.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -380,16 +473,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-05T14:09:39-05:00",
-    "inScopeFiles": 110,
+    "headDate": "2026-12-07T11:39:54-05:00",
+    "inScopeFiles": 113,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 17,
+    "qualifyingCommits": 23,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T19:09:39.000Z",
+    "since": "2026-06-10T16:39:54.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
