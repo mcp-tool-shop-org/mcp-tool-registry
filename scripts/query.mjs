@@ -10,16 +10,18 @@
  */
 
 import { readFile } from "fs/promises"
-import { join, dirname } from "path"
+import { join, dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 const rootDir = join(__dirname, "..")
 const distDir = join(rootDir, "dist")
 const indexPath = join(distDir, "registry.index.json")
 
 // Simple arg parser
-function parseArgs(args) {
+export function parseArgs(args) {
+  const safeArgs = Array.isArray(args) ? args : []
   const options = {
     id: null,
     tag: null,
@@ -30,17 +32,135 @@ function parseArgs(args) {
     explain: false
   }
 
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i]
-    if (arg === "--id") options.id = args[++i]
-    else if (arg === "--tag") options.tag = args[++i]
-    else if (arg === "--cap") options.cap = args[++i]
-    else if (arg === "--bundle") options.bundle = args[++i]
-    else if (arg === "--q") options.q = args[++i]
+  for (let i = 0; i < safeArgs.length; i++) {
+    const arg = safeArgs[i]
+    if (arg === "--id" && i + 1 < safeArgs.length) options.id = safeArgs[++i]
+    else if (arg === "--tag" && i + 1 < safeArgs.length)
+      options.tag = safeArgs[++i]
+    else if (arg === "--cap" && i + 1 < safeArgs.length)
+      options.cap = safeArgs[++i]
+    else if (arg === "--bundle" && i + 1 < safeArgs.length)
+      options.bundle = safeArgs[++i]
+    else if (arg === "--q" && i + 1 < safeArgs.length) options.q = safeArgs[++i]
     else if (arg === "--json") options.json = true
     else if (arg === "--explain") options.explain = true
   }
   return options
+}
+
+export function queryIndex(index, options = {}) {
+  const safeIndex = Array.isArray(index) ? index : []
+  let results = safeIndex
+    .filter(item => item && typeof item === "object")
+    .map(item => ({ ...item, score: 0, reasons: [] }))
+
+  // 1. Filter by ID (Exact)
+  if (typeof options.id === "string" && options.id) {
+    results = results.filter(item => {
+      const match = item.id === options.id
+      if (match && options.explain) item.reasons.push(`ID match: ${item.id}`)
+      return match
+    })
+  }
+
+  // 2. Filter by Bundle
+  if (typeof options.bundle === "string" && options.bundle) {
+    results = results.filter(item => {
+      const membership = Array.isArray(item.bundle_membership)
+        ? item.bundle_membership
+        : []
+      const match = membership.includes(options.bundle)
+      if (match && options.explain)
+        item.reasons.push(`In bundle: ${options.bundle}`)
+      return match
+    })
+  }
+
+  // 3. Filter by Tag
+  if (typeof options.tag === "string" && options.tag) {
+    results = results.filter(item => {
+      const tags = Array.isArray(item.tags) ? item.tags : []
+      const match = tags.includes(options.tag)
+      if (match && options.explain) item.reasons.push(`Has tag: ${options.tag}`)
+      return match
+    })
+  }
+
+  // 4. Filter by Capability
+  if (typeof options.cap === "string" && options.cap) {
+    results = results.filter(item => {
+      const caps = Array.isArray(item.capabilities) ? item.capabilities : []
+      const match = caps.includes(options.cap)
+      if (match && options.explain)
+        item.reasons.push(`Has capability: ${options.cap}`)
+      return match
+    })
+  }
+
+  // 5. Keyword Search (Ranking)
+  if (typeof options.q === "string" && options.q) {
+    const query = options.q.toLowerCase()
+
+    results = results.filter(item => {
+      let score = 0
+      const reasons = []
+      const itemId = typeof item.id === "string" ? item.id : ""
+      const itemName = typeof item.name === "string" ? item.name : ""
+      const itemDesc =
+        typeof item.description === "string" ? item.description : ""
+      const itemKeywords = Array.isArray(item.keywords)
+        ? item.keywords.filter(k => typeof k === "string")
+        : []
+
+      // Exact ID match
+      if (itemId === query) {
+        score += 100
+        reasons.push(`Exact ID match`)
+      }
+
+      // Exact Keyword match
+      if (itemKeywords.includes(query)) {
+        score += 50
+        reasons.push(`Exact keyword match`)
+      }
+
+      // Prefix match on Name/ID
+      if (
+        itemId.startsWith(query) ||
+        itemName.toLowerCase().startsWith(query)
+      ) {
+        score += 30
+        reasons.push(`Prefix match`)
+      }
+
+      // Substring match
+      if (itemDesc && itemDesc.toLowerCase().includes(query)) {
+        score += 10
+        reasons.push(`Description substring match`)
+      }
+
+      // Keyword match
+      const keywordMatches = itemKeywords.filter(k => k.includes(query))
+      if (keywordMatches.length > 0) {
+        score += 5 * keywordMatches.length
+        reasons.push(`Keyword match (${keywordMatches.length})`)
+      }
+
+      if (score > 0) {
+        item.score += score
+        if (options.explain) item.reasons.push(...reasons)
+        return true
+      }
+      return false
+    })
+
+    // Deterministic sort by score descending, then ID ascending
+    results.sort(
+      (a, b) => b.score - a.score || String(a.id).localeCompare(String(b.id))
+    )
+  }
+
+  return results
 }
 
 async function main() {
@@ -49,112 +169,7 @@ async function main() {
   try {
     const indexContent = await readFile(indexPath, "utf-8")
     const index = JSON.parse(indexContent)
-
-    let results = index.map(item => ({ ...item, score: 0, reasons: [] }))
-
-    // 1. Filter by ID (Exact)
-    if (options.id) {
-      results = results.filter(item => {
-        const match = item.id === options.id
-        if (match && options.explain) item.reasons.push(`ID match: ${item.id}`)
-        return match
-      })
-    }
-
-    // 2. Filter by Bundle
-    if (options.bundle) {
-      results = results.filter(item => {
-        const membership = item.bundle_membership || []
-        const match = membership.includes(options.bundle)
-        if (match && options.explain)
-          item.reasons.push(`In bundle: ${options.bundle}`)
-        return match
-      })
-    }
-
-    // 3. Filter by Tag
-    if (options.tag) {
-      results = results.filter(item => {
-        const tags = item.tags || []
-        const match = tags.includes(options.tag)
-        if (match && options.explain)
-          item.reasons.push(`Has tag: ${options.tag}`)
-        return match
-      })
-    }
-
-    // 4. Filter by Capability
-    if (options.cap) {
-      // Assuming capabilities are stored on the item, if not yet, this filter effectively returns empty
-      // unless we relax it or check tags implicitly. Standard is explicit field.
-      results = results.filter(item => {
-        const caps = item.capabilities || []
-        const match = caps.includes(options.cap)
-        if (match && options.explain)
-          item.reasons.push(`Has capability: ${options.cap}`)
-        return match
-      })
-    }
-
-    // 5. Keyword Search (Ranking)
-    if (options.q) {
-      const query = options.q.toLowerCase()
-      const queryTokens = query.split(/\s+/).filter(t => t.length > 0)
-
-      results = results.filter(item => {
-        let score = 0
-        const reasons = []
-
-        // Exact ID match
-        if (item.id === query) {
-          score += 100
-          reasons.push(`Exact ID match`)
-        }
-
-        // Exact Keyword match
-        if ((item.keywords || []).includes(query)) {
-          score += 50
-          reasons.push(`Exact keyword match`)
-        }
-
-        // Prefix match on Name/ID/Keywords
-        if (
-          item.id.startsWith(query) ||
-          item.name.toLowerCase().startsWith(query)
-        ) {
-          score += 30
-          reasons.push(`Prefix match`)
-        }
-
-        // Substring match
-        if (
-          item.description &&
-          item.description.toLowerCase().includes(query)
-        ) {
-          score += 10
-          reasons.push(`Description substring match`)
-        }
-
-        // Keyword match
-        const keywordMatches = (item.keywords || []).filter(k =>
-          k.includes(query)
-        )
-        if (keywordMatches.length > 0) {
-          score += 5 * keywordMatches.length
-          reasons.push(`Keyword match (${keywordMatches.length})`)
-        }
-
-        if (score > 0) {
-          item.score += score
-          if (options.explain) item.reasons.push(...reasons)
-          return true
-        }
-        return false
-      })
-
-      // Sort by score
-      results.sort((a, b) => b.score - a.score)
-    }
+    const results = queryIndex(index, options)
 
     // Output
     if (options.json) {
@@ -188,4 +203,6 @@ async function main() {
   }
 }
 
-main()
+if (process.argv[1] && resolve(process.argv[1]) === __filename) {
+  main()
+}

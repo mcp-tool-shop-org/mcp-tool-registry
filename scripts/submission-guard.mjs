@@ -1,7 +1,6 @@
 // scripts/submission-guard.mjs
-import { execSync } from "child_process"
+import { execFileSync } from "child_process"
 import fs from "fs"
-import path from "path"
 
 const author = process.env.ISSUE_AUTHOR
 const issueNumber = process.env.ISSUE_NUMBER
@@ -11,9 +10,19 @@ if (!author || !issueNumber) {
   process.exit(1)
 }
 
-function runGh(command) {
+if (!/^[a-zA-Z0-9-]+(\[bot\])?$/.test(author)) {
+  console.error(`Error: Invalid ISSUE_AUTHOR format: ${author}`)
+  process.exit(1)
+}
+
+if (!/^\d+$/.test(issueNumber)) {
+  console.error(`Error: Invalid ISSUE_NUMBER format: ${issueNumber}`)
+  process.exit(1)
+}
+
+function runGh(args) {
   try {
-    return execSync(`gh ${command}`, {
+    return execFileSync("gh", args, {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"]
     }).trim()
@@ -27,17 +36,39 @@ console.log(`🔍 Checking for active submissions by @${author}...`)
 
 try {
   // 1. Check for other open issues with label 'tool-submission'
-  const issuesJson = runGh(
-    `issue list --author "${author}" --label "tool-submission" --state open --json number --limit 100`
-  )
+  const issuesJson = runGh([
+    "issue",
+    "list",
+    "--author",
+    author,
+    "--label",
+    "tool-submission",
+    "--state",
+    "open",
+    "--json",
+    "number",
+    "--limit",
+    "100"
+  ])
   const activeIssues = JSON.parse(issuesJson).filter(
     i => i.number !== parseInt(issueNumber, 10)
   )
 
   // 2. Check for open PRs with label 'tool-submission'
-  const prsJson = runGh(
-    `pr list --author "${author}" --label "tool-submission" --state open --json number --limit 100`
-  )
+  const prsJson = runGh([
+    "pr",
+    "list",
+    "--author",
+    author,
+    "--label",
+    "tool-submission",
+    "--state",
+    "open",
+    "--json",
+    "number",
+    "--limit",
+    "100"
+  ])
   const activePrs = JSON.parse(prsJson)
 
   const totalActive = activeIssues.length + activePrs.length
@@ -63,9 +94,9 @@ This issue will be closed automatically. Please reopen it once your other submis
 
     try {
       // Post comment
-      runGh(`issue comment ${issueNumber} --body-file ${tempFile}`)
+      runGh(["issue", "comment", issueNumber, "--body-file", tempFile])
       // Close issue
-      runGh(`issue close ${issueNumber} --reason "not planned"`)
+      runGh(["issue", "close", issueNumber, "--reason", "not planned"])
     } finally {
       if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile)
     }

@@ -1,13 +1,130 @@
 import { readFile, writeFile, mkdir, readdir } from "fs/promises"
-import { join, dirname } from "path"
+import { join, dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 import { createHash } from "crypto"
 import { execSync } from "child_process"
 
+const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const rootDir = join(__dirname, "..")
 const distDir = join(rootDir, "dist")
 const curationDir = join(rootDir, "curation")
+
+export function tokenize(text) {
+  if (typeof text !== "string" || !text) return []
+  return text
+    .toLowerCase()
+    .split(/[\s\-_,]+/)
+    .filter(t => t.length > 2)
+    .sort()
+}
+
+export function buildIndexEntries(tools, bundleMap = new Map()) {
+  const safeTools = Array.isArray(tools) ? tools : []
+  const sortedTools = [...safeTools].sort((a, b) =>
+    String(a?.id ?? "").localeCompare(String(b?.id ?? ""))
+  )
+
+  return sortedTools.map(tool => {
+    const id = typeof tool?.id === "string" ? tool.id : ""
+    const name = typeof tool?.name === "string" ? tool.name : ""
+    const description =
+      typeof tool?.description === "string" ? tool.description : ""
+    const tags = Array.isArray(tool?.tags)
+      ? tool.tags.filter(t => typeof t === "string")
+      : []
+
+    const keywords = new Set([
+      ...tokenize(name),
+      ...tokenize(description),
+      ...tags.map(t => t.toLowerCase())
+    ])
+
+    const membership = bundleMap.has(id)
+      ? Array.from(bundleMap.get(id)).sort()
+      : []
+
+    return {
+      id,
+      name,
+      description,
+      verification:
+        typeof tool?.verification === "string" ? tool.verification : "none",
+      keywords: Array.from(keywords).sort(),
+      tags: [...tags].sort(),
+      bundle_membership: membership,
+      capabilities: []
+    }
+  })
+}
+
+export function buildCapabilitiesMap(tools) {
+  const safeTools = Array.isArray(tools) ? tools : []
+  const capabilitiesMap = Object.create(null)
+
+  for (const tool of safeTools) {
+    if (!tool || typeof tool.id !== "string") continue
+    const toolCaps = Array.isArray(tool.capabilities) ? tool.capabilities : []
+    for (const cap of toolCaps) {
+      if (typeof cap !== "string" || !cap) continue
+      const capKey = cap.toLowerCase()
+      if (!capabilitiesMap[capKey]) capabilitiesMap[capKey] = []
+      capabilitiesMap[capKey].push(tool.id)
+    }
+  }
+
+  const sortedCaps = Object.create(null)
+  for (const key of Object.keys(capabilitiesMap).sort()) {
+    sortedCaps[key] = [...capabilitiesMap[key]].sort()
+  }
+  return sortedCaps
+}
+
+export function canonicalizeFeatured(featuredData) {
+  if (
+    !featuredData ||
+    typeof featuredData !== "object" ||
+    Array.isArray(featuredData)
+  ) {
+    return null
+  }
+
+  let normalizedCollections = []
+  if (Array.isArray(featuredData.collections)) {
+    normalizedCollections = featuredData.collections.filter(
+      c => c && typeof c === "object"
+    )
+  } else if (
+    featuredData.collections !== null &&
+    typeof featuredData.collections === "object"
+  ) {
+    normalizedCollections = Object.entries(featuredData.collections)
+      .filter(([, value]) => value && typeof value === "object")
+      .map(([key, value]) => ({
+        id: key,
+        name: value.title || value.name || "",
+        description: value.description || "",
+        tools: Array.isArray(value.tools) ? value.tools : []
+      }))
+  }
+
+  return {
+    $schema: featuredData.$schema,
+    featured: Array.isArray(featuredData.featured)
+      ? [...featuredData.featured].filter(id => typeof id === "string").sort()
+      : [],
+    collections: normalizedCollections
+      .map(c => ({
+        id: typeof c.id === "string" ? c.id : "",
+        name: typeof c.name === "string" ? c.name : "",
+        description: typeof c.description === "string" ? c.description : "",
+        tools: Array.isArray(c.tools)
+          ? [...c.tools].filter(t => typeof t === "string").sort()
+          : []
+      }))
+      .sort((a, b) => a.id.localeCompare(b.id))
+  }
+}
 
 async function buildDerived() {
   console.log("🏗️  Building derived metadata...")
@@ -29,7 +146,7 @@ async function buildDerived() {
         "utf-8"
       )
       featuredData = JSON.parse(featuredContent)
-    } catch (e) {
+    } catch {
       // ignore if missing
     }
 
@@ -42,7 +159,7 @@ async function buildDerived() {
     let commitSha = "unknown"
     try {
       commitSha = execSync("git rev-parse HEAD").toString().trim()
-    } catch (e) {
+    } catch {
       // ignore
     }
 
@@ -68,48 +185,10 @@ async function buildDerived() {
     console.log("   - Generating registry.index.json")
     const tools = registry.tools || []
 
-    // Sort tools by ID for deterministic output
-    tools.sort((a, b) => a.id.localeCompare(b.id))
-
-    // Helper to normalize and tokenize text
-    const tokenize = text => {
-      if (!text) return []
-      return text
-        .toLowerCase()
-        .split(/[\s\-_,]+/)
-        .filter(t => t.length > 2) // Filter very short words
-        .sort() // Sort for stability (though usually we just use set)
-    }
-
-    const index = tools.map(tool => {
-      const keywords = new Set([
-        ...tokenize(tool.name),
-        ...tokenize(tool.description),
-        ...(tool.tags || []).map(t => t.toLowerCase())
-      ])
-
-      // Find bundle membership (we'd need to read bundles for this, let's load them)
-      // For now, we'll implement bundle loading if strictness requires it,
-      // but let's first get the basic index structure.
-
-      return {
-        id: tool.id,
-        name: tool.name,
-        description: tool.description,
-        verification: tool.verification || "none",
-        keywords: Array.from(keywords).sort(), // Stable order
-        tags: (tool.tags || []).sort()
-        // capabilities: tool.capabilities // If present in schema later
-        // bundle_membership: [] // To be populated
-      }
-    })
-
     // Bundle Membership Logic
     const bundlesDir = join(rootDir, "bundles")
     const bundleMap = new Map() // toolId -> Set(bundleNames)
 
-    // Read generated bundles directly from file system
-    // Filter for JSON files, exclude rules directory (though readdir is shallow)
     const bundleFiles = (await readdir(bundlesDir)).filter(
       f => f.endsWith(".json") && !f.includes("rules")
     )
@@ -132,17 +211,7 @@ async function buildDerived() {
       }
     }
 
-    // Attach bundle membership & default capabilities
-    index.forEach(entry => {
-      if (bundleMap.has(entry.id)) {
-        entry.bundle_membership = Array.from(bundleMap.get(entry.id)).sort()
-      } else {
-        entry.bundle_membership = []
-      }
-      // Capabilities placeholder - to be populated from tool definition if schema updates
-      // For now, we initialize empty array to support querying
-      entry.capabilities = []
-    })
+    const index = buildIndexEntries(tools, bundleMap)
 
     await writeFile(
       join(distDir, "registry.index.json"),
@@ -153,30 +222,7 @@ async function buildDerived() {
     console.log(
       "   - Generating capabilities.json (placeholder for future schema)"
     )
-    // Currently registry schema doesn't seem to have "capabilities" field on tools explicitly
-    // based on previous "read_file" of registry.json.
-    // Assuming if it existed or if we infer from tags simply for now?
-    // The prompt says "capabilities (if present in registry)".
-    // Let's implement the logic to check for it.
-
-    const capabilitiesMap = {}
-    tools.forEach(tool => {
-      // Hypothethical 'capabilities' array in tool definition
-      const toolCaps = tool.capabilities || []
-      toolCaps.forEach(cap => {
-        const capKey = cap.toLowerCase()
-        if (!capabilitiesMap[capKey]) capabilitiesMap[capKey] = []
-        capabilitiesMap[capKey].push(tool.id)
-      })
-    })
-
-    // Ensure sorted tool lists
-    const sortedCaps = {}
-    Object.keys(capabilitiesMap)
-      .sort()
-      .forEach(key => {
-        sortedCaps[key] = capabilitiesMap[key].sort()
-      })
+    const sortedCaps = buildCapabilitiesMap(tools)
 
     await writeFile(
       join(distDir, "capabilities.json"),
@@ -184,48 +230,15 @@ async function buildDerived() {
     )
 
     // 4. featured.json (Processed Copy)
-    // We copy this to dist/ so consumers can get the curated list from the same place as the index
     if (featuredData) {
       console.log("   - Generating featured.json")
-      // We could enable "enrichment" here (e.g. expanding tool details inline),
-      // but for now we keep it normalized (IDs only) as per data-first principles.
-      // We do ensure stable key order though (canonicalization).
-      // Note: featuredData.collections is an Object (dictionary) in the source file, NOT an array.
-      // We will transform it to an array for the distribution format if we want consistency,
-      // OR keep it as a map. The previous explorer code treated it as an array of objects with {id, ...}.
-      // Looking at the error "map is not a function", it confirms source is an object.
-      // Let's normalize it to an array of objects for easier consumption by clients.
-
-      let normalizedCollections = []
-      if (Array.isArray(featuredData.collections)) {
-        normalizedCollections = featuredData.collections
-      } else if (typeof featuredData.collections === "object") {
-        normalizedCollections = Object.entries(featuredData.collections).map(
-          ([key, value]) => ({
-            id: key, // The key becomes the ID
-            name: value.title || value.name, // Handle title vs name discrepancy
-            description: value.description,
-            tools: value.tools
-          })
+      const canonFeatured = canonicalizeFeatured(featuredData)
+      if (canonFeatured) {
+        await writeFile(
+          join(distDir, "featured.json"),
+          JSON.stringify(canonFeatured, null, 2)
         )
       }
-
-      const canonFeatured = {
-        $schema: featuredData.$schema,
-        featured: (featuredData.featured || []).sort(),
-        collections: normalizedCollections
-          .map(c => ({
-            id: c.id,
-            name: c.name,
-            description: c.description,
-            tools: (c.tools || []).sort()
-          }))
-          .sort((a, b) => a.id.localeCompare(b.id))
-      }
-      await writeFile(
-        join(distDir, "featured.json"),
-        JSON.stringify(canonFeatured, null, 2)
-      )
     }
 
     // 5. registry.llms.txt (AI-Native Context)
@@ -236,7 +249,7 @@ async function buildDerived() {
 
     if (
       featuredData &&
-      featuredData.featured &&
+      Array.isArray(featuredData.featured) &&
       featuredData.featured.length > 0
     ) {
       llmsTxt += `## Featured Tools\n`
@@ -265,4 +278,6 @@ async function buildDerived() {
   }
 }
 
-buildDerived()
+if (process.argv[1] && resolve(process.argv[1]) === __filename) {
+  buildDerived()
+}

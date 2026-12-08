@@ -3,13 +3,109 @@
 // Expects JSON payload in env var: TOOL_SUBMISSION
 
 import { readFile, writeFile } from "fs/promises"
-import { join, dirname } from "path"
+import { join, dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 const rootDir = join(__dirname, "..")
 const registryPath = join(rootDir, "registry.json")
-const bundlesDir = join(rootDir, "bundles")
+
+const ID_REGEX = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+export function normalizeSubmission(submission) {
+  if (
+    !submission ||
+    typeof submission !== "object" ||
+    Array.isArray(submission)
+  ) {
+    throw new Error("Submission must be a JSON object")
+  }
+
+  // 1. Validate Input Basics
+  if (typeof submission.id !== "string" || !ID_REGEX.test(submission.id)) {
+    throw new Error(`Invalid ID format: ${String(submission.id)}`)
+  }
+  if (
+    typeof submission.name !== "string" ||
+    !submission.name.trim() ||
+    typeof submission.description !== "string" ||
+    !submission.description.trim() ||
+    typeof submission.repo !== "string" ||
+    !submission.repo.trim()
+  ) {
+    throw new Error("Missing required fields")
+  }
+
+  if (!submission.repo.startsWith("https://")) {
+    throw new Error("Repository URL must use HTTPS")
+  }
+
+  // Normalize tags
+  let tags = []
+  if (typeof submission.tags === "string") {
+    tags = submission.tags
+      .split(",")
+      .map(t => t.trim().toLowerCase())
+      .filter(Boolean)
+  } else if (Array.isArray(submission.tags)) {
+    tags = submission.tags
+      .filter(t => typeof t === "string")
+      .map(t => t.trim().toLowerCase())
+      .filter(Boolean)
+  }
+
+  // Parse Install (safely)
+  let install
+  if (typeof submission.install === "string") {
+    try {
+      install = JSON.parse(submission.install)
+    } catch {
+      throw new Error("Invalid JSON in install field")
+    }
+  } else {
+    install = submission.install
+  }
+
+  if (!install || typeof install !== "object" || Array.isArray(install)) {
+    throw new Error("Install field must be a JSON object")
+  }
+
+  return {
+    id: submission.id,
+    name: submission.name,
+    description: submission.description,
+    repo: submission.repo,
+    install,
+    tags
+  }
+}
+
+export function applySubmission(registry, submission) {
+  const newTool = normalizeSubmission(submission)
+  const existingTools = Array.isArray(registry?.tools)
+    ? [...registry.tools]
+    : []
+
+  const existingIndex = existingTools.findIndex(t => t && t.id === newTool.id)
+  if (existingIndex >= 0) {
+    existingTools[existingIndex] = {
+      ...existingTools[existingIndex],
+      ...newTool
+    }
+  } else {
+    existingTools.push(newTool)
+  }
+
+  existingTools.sort((a, b) =>
+    String(a?.id ?? "").localeCompare(String(b?.id ?? ""))
+  )
+
+  return {
+    ...registry,
+    tools: existingTools
+  }
+}
 
 async function main() {
   try {
@@ -23,78 +119,16 @@ async function main() {
     const submission = JSON.parse(payloadStr)
     console.log(`   Processing submission for ID: ${submission.id}`)
 
-    // 1. Validate Input Basics
-    if (!submission.id || !submission.id.match(/^[a-z0-9]+(-[a-z0-9]+)*$/)) {
-      throw new Error(`Invalid ID format: ${submission.id}`)
-    }
-    if (!submission.name || !submission.description || !submission.repo) {
-      throw new Error("Missing required fields")
-    }
-
-    // 2. Load Registry
+    // Load Registry
     const registryContent = await readFile(registryPath, "utf-8")
     const registry = JSON.parse(registryContent)
 
-    // 3. Construct Tool Object
-    // Normalize tags
-    let tags = []
-    if (typeof submission.tags === "string") {
-      tags = submission.tags
-        .split(",")
-        .map(t => t.trim().toLowerCase())
-        .filter(Boolean)
-    } else if (Array.isArray(submission.tags)) {
-      tags = submission.tags
-    }
+    const updatedRegistry = applySubmission(registry, submission)
 
-    // Parse Install (safely)
-    let install = {}
-    if (typeof submission.install === "string") {
-      try {
-        install = JSON.parse(submission.install)
-      } catch {
-        throw new Error("Invalid JSON in install field")
-      }
-    } else {
-      install = submission.install
-    }
-
-    const newTool = {
-      id: submission.id,
-      name: submission.name,
-      description: submission.description,
-      repo: submission.repo,
-      install: install,
-      tags: tags
-      // Ecosystem/Compatibility? Optional, defaults for now.
-    }
-
-    // 4. Update Registry (Idempotent: Update if exists, else append)
-    const existingIndex = registry.tools.findIndex(t => t.id === newTool.id)
-    if (existingIndex >= 0) {
-      console.log("   Updating existing tool...")
-      registry.tools[existingIndex] = {
-        ...registry.tools[existingIndex],
-        ...newTool
-      }
-    } else {
-      console.log("   Adding new tool...")
-      registry.tools.push(newTool)
-    }
-
-    // 5. Sort Tools
-    registry.tools.sort((a, b) => a.id.localeCompare(b.id))
-
-    // 6. Write Registry
-    await writeFile(registryPath, JSON.stringify(registry, null, 2))
+    // Write Registry
+    await writeFile(registryPath, JSON.stringify(updatedRegistry, null, 2))
     console.log("   ✅ registry.json updated")
 
-    // 7. Handle Suggested Bundle (Optional)
-    // This is trickier because bundles are generated via rules now (Phase 8).
-    // If the user requested a bundle, we might need to add a "bundle_hint"
-    // to the tool metadata if we want to support manual overrides,
-    // OR we just rely on tags.
-    // For Phase 12 MVP, let's just log it. The rule system (Phase 8) uses tags.
     if (submission.bundle && submission.bundle !== "none") {
       console.log(
         `   ℹ️  User requested bundle: ${submission.bundle}. Ensure tags match bundle rules.`
@@ -106,4 +140,6 @@ async function main() {
   }
 }
 
-main()
+if (process.argv[1] && resolve(process.argv[1]) === __filename) {
+  main()
+}

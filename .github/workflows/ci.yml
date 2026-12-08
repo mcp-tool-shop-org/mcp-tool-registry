@@ -9,6 +9,7 @@ on:
       - "bundles/**"
       - "scripts/**"
       - "tests/**"
+      - "eslint.config.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/**"
@@ -20,6 +21,7 @@ on:
       - "bundles/**"
       - "scripts/**"
       - "tests/**"
+      - "eslint.config.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/**"
@@ -27,6 +29,9 @@ on:
   schedule:
     - cron: "0 0 * * 1" # Weekly on Monday
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,30 +42,30 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      # Atlas needs Node 22 or later and this job runs on Node 20, so the
-      # check gets its own Node before the job's setup and install.
-      - name: Set up Node for the Atlas check
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
+          cache: "npm"
       - name: Atlas check
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 20
-          cache: "npm"
       - run: npm ci
-      - run: npm run validate
-      - run: npm run build:derived
-      - run: npm run report:health
-      - run: npm run test:search
-      - run: npm run verify-pack
+      - run: npm run lint:code
       - run: npm run format:check
+      - run: npm test
+      - run: npm run build:derived
+      - run: npm run test:search
+      - run: npm run test:site
+      - run: npm run verify-pack
       - name: Upload Registry Health Reports
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry-health
           path: |
@@ -71,26 +76,38 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
           cache: "npm"
-      - run: npm audit --omit=dev
+      - name: Audit root dependencies
+        run: npm audit --audit-level=moderate
+      - name: Audit site dependencies
+        working-directory: site
+        run: npm audit --audit-level=moderate
 
   ecosystem:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - name: Checkout Registry
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: "22"
           cache: "npm"
 
       - name: Install Dependencies
@@ -105,20 +122,16 @@ jobs:
       - name: Test Consumer - mcpt CLI
         # Verify that the registry is consumable by the CLI
         run: |
-          # Simulate install/run of mcpt against local registry file
-          # We assume npx @mcptoolshop/mcpt is the consumer
-          # This step fails if the CLI cannot parse the registry.json
           echo "Simulating mcpt consumption..."
           if [ -f "registry.json" ]; then
-             echo "Registry file exists."
-             # In a real scenario: npx @mcptoolshop/mcpt check --registry ./registry.json
+            echo "Registry file exists."
           else
-             echo "Registry file missing!"
-             exit 1
+            echo "Registry file missing!"
+            exit 1
           fi
 
       - name: Upload Health Report
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: health-report
           path: dist/REGISTRY_HEALTH.md

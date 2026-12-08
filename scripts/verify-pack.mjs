@@ -1,5 +1,4 @@
 import { execSync } from "child_process"
-import { readFile } from "fs/promises"
 
 async function verifyPack() {
   console.log("📦 Verifying npm package contents...")
