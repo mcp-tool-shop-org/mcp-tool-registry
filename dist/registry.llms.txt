@@ -1,7 +1,7 @@
 # MCP Tool Registry Context
 
 This file provides context for LLMs to understand the tools available in the registry.
-The registry contains 9 tools for Model Context Protocol.
+The registry contains 11 tools for Model Context Protocol.
 
 ## Featured Tools
 - accessibility-suite
@@ -14,6 +14,7 @@ The registry contains 9 tools for Model Context Protocol.
 
 ## Tool Index
 - **accessibility-suite**: Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling (Tags: accessibility, compliance, monorepo, wcag)
+- **ai-jam-sessions**: Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets (Tags: audio, dsp, mcp, midi, music)
 - **audiobooker**: Audio book generation and management system (Tags: audio, ebook, generation)
 - **backpropagate**: Structured feedback loops for improving AI behavior through iteration (Tags: evaluation, feedback, iteration)
 - **codecomfy-vscode**: VS Code extension for code analysis and coverage display (Tags: coverage, extension, vscode)
@@ -21,4 +22,5 @@ The registry contains 9 tools for Model Context Protocol.
 - **mcp-stress-test**: Load and stress testing utilities for MCP servers and tool ecosystems (Tags: concurrency, load-testing, performance)
 - **synthesis**: Composable tool framework for building complex AI workflows (Tags: composition, tools, workflow)
 - **tool-compass**: Discovery, classification, and ranking utilities for MCP-compatible tools (Tags: catalog, discovery, ranking)
+- **vocal-synth-engine**: Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI (Tags: audio, mcp, synthesis, vocal, websocket)
 - **xrpl-camp**: Learn the XRP Ledger in one sitting - six guided lessons on Testnet, ending in a record anyone can verify against the ledger (Tags: blockchain, cli, education, workshop, xrpl)
