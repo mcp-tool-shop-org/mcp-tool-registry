@@ -1,7 +1,7 @@
 # MCP Tool Registry Context
 
 This file provides context for LLMs to understand the tools available in the registry.
-The registry contains 11 tools for Model Context Protocol.
+The registry contains 12 tools for Model Context Protocol.
 
 ## Featured Tools
 - accessibility-suite
@@ -20,6 +20,7 @@ The registry contains 11 tools for Model Context Protocol.
 - **codecomfy-vscode**: VS Code extension for code analysis and coverage display (Tags: coverage, extension, vscode)
 - **comfy-headless**: Run ComfyUI workflows without the UI — headless execution for automation (Tags: automation, comfyui, headless, image)
 - **mcp-stress-test**: Load and stress testing utilities for MCP servers and tool ecosystems (Tags: concurrency, load-testing, performance)
+- **site-theme**: Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server (Tags: agents, astro, design-system, evaluation, front-door, mcp)
 - **synthesis**: Composable tool framework for building complex AI workflows (Tags: composition, tools, workflow)
 - **tool-compass**: Discovery, classification, and ranking utilities for MCP-compatible tools (Tags: catalog, discovery, ranking)
 - **vocal-synth-engine**: Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI (Tags: audio, mcp, synthesis, vocal, websocket)

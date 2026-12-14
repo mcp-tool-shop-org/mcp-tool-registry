@@ -1,20 +1,20 @@
 # Registry Health Report
 
-**Generated At:** 2026-12-11T22:46:26.922Z
-**Registry Hash:** `7c77752f`
+**Generated At:** 2026-12-14T02:54:14.268Z
+**Registry Hash:** `4172675a`
 
 ## 📊 Totals
-- **Tools**: 11
-- **Active**: 11
+- **Tools**: 12
+- **Active**: 12
 - **Deprecated**: 0
 - **Bundles**: 4
 
 ## 📦 Bundle Sizes
 | Bundle | Count | Size |
 | :--- | :--- | :--- |
-| agents | 1 | 0.15 KB |
-| core | 1 | 0.11 KB |
-| evaluation | 2 | 0.15 KB |
+| agents | 2 | 0.16 KB |
+| core | 1 | 0.10 KB |
+| evaluation | 3 | 0.16 KB |
 | ops | 1 | 0.12 KB |
 
 ## ⚠️ Quality Check
@@ -23,7 +23,7 @@
 | :--- | :--- | :--- |
 | `description` | 0 | 0.0% |
 | `tags` | 0 | 0.0% |
-| `ecosystem` | 9 | 81.8% |
+| `ecosystem` | 10 | 83.3% |
 | `repo` | 0 | 0.0% |
 
 ### Description Issues
@@ -31,7 +31,7 @@ None!
 
 ## 🏷️ Top Tags
 - **audio**: 3
-- **mcp**: 2
+- **mcp**: 3
+- **evaluation**: 2
 - **accessibility**: 1
 - **wcag**: 1
-- **compliance**: 1

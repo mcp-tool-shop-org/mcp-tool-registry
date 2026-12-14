@@ -3,6 +3,7 @@
   "description": "Evaluation, testing, and benchmarking tools",
   "tools": [
     "backpropagate",
-    "codecomfy-vscode"
+    "codecomfy-vscode",
+    "site-theme"
   ]
 }

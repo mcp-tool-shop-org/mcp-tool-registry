@@ -1,29 +1,29 @@
 {
   "stats": {
-    "generated_at": "2026-12-11T22:46:26.922Z",
-    "registry_hash": "7c77752fff315fc6fda8e21a90ce78a19d6c269b71f79ea2934de867f755db9d",
+    "generated_at": "2026-12-14T02:54:14.268Z",
+    "registry_hash": "4172675a0d7d574c32ce7fde2e0801ec1b6c67f49a15c10c04818866d14492b7",
     "totals": {
-      "tools": 11,
+      "tools": 12,
       "bundles": 4,
-      "active": 11,
+      "active": 12,
       "deprecated": 0
     },
     "bundles": {
       "agents": {
-        "count": 1,
-        "size_bytes": 156
+        "count": 2,
+        "size_bytes": 168
       },
       "core": {
         "count": 1,
-        "size_bytes": 110
+        "size_bytes": 104
       },
       "evaluation": {
-        "count": 2,
-        "size_bytes": 157
+        "count": 3,
+        "size_bytes": 168
       },
       "ops": {
         "count": 1,
-        "size_bytes": 127
+        "size_bytes": 121
       }
     },
     "tags": {
@@ -34,11 +34,11 @@
       "music": 1,
       "audio": 3,
       "midi": 1,
-      "mcp": 2,
+      "mcp": 3,
       "dsp": 1,
       "ebook": 1,
       "generation": 1,
-      "evaluation": 1,
+      "evaluation": 2,
       "feedback": 1,
       "iteration": 1,
       "vscode": 1,
@@ -51,6 +51,10 @@
       "performance": 1,
       "load-testing": 1,
       "concurrency": 1,
+      "astro": 1,
+      "design-system": 1,
+      "front-door": 1,
+      "agents": 1,
       "workflow": 1,
       "composition": 1,
       "tools": 1,
@@ -75,7 +79,7 @@
     "missing_fields": {
       "description": 0,
       "tags": 0,
-      "ecosystem": 9,
+      "ecosystem": 10,
       "repo": 0
     },
     "description_issues": []

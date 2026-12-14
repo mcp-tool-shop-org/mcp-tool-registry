@@ -2,6 +2,7 @@
   "id": "agents",
   "description": "Full agent stack: orchestration, navigation, context, and tool selection",
   "tools": [
+    "site-theme",
     "tool-compass"
   ]
 }
