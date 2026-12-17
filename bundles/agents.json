@@ -3,6 +3,7 @@
   "description": "Full agent stack: orchestration, navigation, context, and tool selection",
   "tools": [
     "site-theme",
+    "storyboard-os",
     "tool-compass"
   ]
 }
