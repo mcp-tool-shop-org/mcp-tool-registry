@@ -1,17 +1,17 @@
 {
   "stats": {
-    "generated_at": "2026-12-17T15:30:36.275Z",
-    "registry_hash": "1c87e83bebd8a07cd2b22a84bf560e61bd14326d8a357a952800529cfd635328",
+    "generated_at": "2026-12-17T18:16:52.932Z",
+    "registry_hash": "9eb9ca061d50928e496c4479fed351c898a99e8213807371ded600bd852d51ae",
     "totals": {
-      "tools": 13,
+      "tools": 14,
       "bundles": 4,
-      "active": 13,
+      "active": 14,
       "deprecated": 0
     },
     "bundles": {
       "agents": {
-        "count": 3,
-        "size_bytes": 189
+        "count": 4,
+        "size_bytes": 213
       },
       "core": {
         "count": 1,
@@ -34,7 +34,7 @@
       "music": 1,
       "audio": 3,
       "midi": 1,
-      "mcp": 4,
+      "mcp": 5,
       "dsp": 1,
       "ebook": 1,
       "generation": 1,
@@ -51,14 +51,15 @@
       "performance": 1,
       "load-testing": 1,
       "concurrency": 1,
+      "dramaturgy": 1,
+      "narrative-design": 2,
+      "screenwriting": 2,
+      "storyboard": 2,
+      "agents": 3,
       "astro": 1,
       "design-system": 1,
       "front-door": 1,
-      "agents": 2,
-      "storyboard": 1,
-      "narrative-design": 1,
       "game-design": 1,
-      "screenwriting": 1,
       "workflow": 1,
       "composition": 1,
       "tools": 1,
@@ -83,7 +84,7 @@
     "missing_fields": {
       "description": 0,
       "tags": 0,
-      "ecosystem": 11,
+      "ecosystem": 12,
       "repo": 0
     },
     "description_issues": []
