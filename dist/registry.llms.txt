@@ -1,7 +1,7 @@
 # MCP Tool Registry Context
 
 This file provides context for LLMs to understand the tools available in the registry.
-The registry contains 13 tools for Model Context Protocol.
+The registry contains 14 tools for Model Context Protocol.
 
 ## Featured Tools
 - accessibility-suite
@@ -20,6 +20,7 @@ The registry contains 13 tools for Model Context Protocol.
 - **codecomfy-vscode**: VS Code extension for code analysis and coverage display (Tags: coverage, extension, vscode)
 - **comfy-headless**: Run ComfyUI workflows without the UI — headless execution for automation (Tags: automation, comfyui, headless, image)
 - **mcp-stress-test**: Load and stress testing utilities for MCP servers and tool ecosystems (Tags: concurrency, load-testing, performance)
+- **sensor-dramaturg**: Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar for Storyboard OS (Tags: agents, dramaturgy, mcp, narrative-design, screenwriting, storyboard)
 - **site-theme**: Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server (Tags: agents, astro, design-system, evaluation, front-door, mcp)
 - **storyboard-os**: Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server (Tags: agents, game-design, mcp, narrative-design, screenwriting, storyboard)
 - **synthesis**: Composable tool framework for building complex AI workflows (Tags: composition, tools, workflow)

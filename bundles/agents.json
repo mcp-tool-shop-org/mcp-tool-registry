@@ -2,6 +2,7 @@
   "id": "agents",
   "description": "Full agent stack: orchestration, navigation, context, and tool selection",
   "tools": [
+    "sensor-dramaturg",
     "site-theme",
     "storyboard-os",
     "tool-compass"
