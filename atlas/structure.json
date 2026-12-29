@@ -188,7 +188,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "70230928e4d13265604677604fde9cded68f01d2c793018269d5875a27c6cdb7",
+          "hash": "25aacdaf211112b903ed22fb5ec740f36001581e439cf8705588c1731d3574b6",
           "path": "dist/REGISTRY_HEALTH.md"
         },
         {
@@ -212,7 +212,7 @@
           "path": "dist/capabilities.json"
         },
         {
-          "hash": "59c5c62a3d166caa1a53c59cc7d928f2386dc7503faff4894519cc424b042fcd",
+          "hash": "f50e2c0e3884c3808d21e6b26f6644070db4707c26d9fe96b092d074878e1bd7",
           "path": "dist/derived.meta.json"
         },
         {
@@ -228,7 +228,7 @@
           "path": "dist/registry.llms.txt"
         },
         {
-          "hash": "a6de68e390918381e9678bfdbe8127a62a10401488e982dab2240d8f47986f54",
+          "hash": "8b8a071102af28dea3e7933bb7823fbe085ea7d539fec66e9ed4cdb627a56a47",
           "path": "dist/registry.report.json"
         }
       ],
@@ -549,10 +549,10 @@
             {
               "in": "buildBundles",
               "kind": "catch",
-              "line": 108
+              "line": 138
             }
           ],
-          "hash": "17f9b63eaad4cd09c9aecf2af11086bfd346a42a12dc69b51df46d3529e2dbd4",
+          "hash": "d0d342305d6b111db02efb8eae8292f3bfdb6b372e9b1bf27405484c1fefe050",
           "path": "scripts/build-bundles.mjs",
           "sequences": []
         },
@@ -764,26 +764,42 @@
           "exports": [
             "evaluateSubmissionGuard",
             "extractLinkedIssueNumbers",
+            "fetchIssueAuthorsBatch",
             "runSubmissionGuard"
           ],
           "failurePaths": [
             {
               "in": "defaultRunGh",
               "kind": "catch",
-              "line": 150
+              "line": 164
             },
             {
               "in": "defaultRunGh",
               "kind": "throw",
-              "line": 152
+              "line": 166
+            },
+            {
+              "in": "resolveRepository",
+              "kind": "throw",
+              "line": 187
+            },
+            {
+              "in": "fetchIssueAuthorsBatch",
+              "kind": "throw",
+              "line": 226
+            },
+            {
+              "in": "fetchIssueAuthorsBatch",
+              "kind": "throw",
+              "line": 230
             },
             {
               "in": "runSubmissionGuard",
               "kind": "catch",
-              "line": 282
+              "line": 361
             }
           ],
-          "hash": "9aeb1d1f706f0f49cd8c71fc16d4f7a1b904b54ed00e4a2dfd9c55501f925069",
+          "hash": "bbd0490b0cfe800dcf30d3576bb2b8591517eb5474e32224e91ed77aab635ff3",
           "path": "scripts/submission-guard.mjs",
           "sequences": []
         },
@@ -879,30 +895,30 @@
             {
               "in": "validate",
               "kind": "catch",
-              "line": 126
+              "line": 155
             },
             {
               "in": "validate",
               "kind": "throw",
-              "line": 130
+              "line": 159
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 146
+              "line": 175
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 187
+              "line": 216
             },
             {
               "in": "validate",
               "kind": "catch",
-              "line": 196
+              "line": 225
             }
           ],
-          "hash": "1babf9cef9b612a4e4e191c12c35c1ed72e0bf85d3f1f443f49fb0e75aa0dce2",
+          "hash": "80a2f9b4841a304486c808fddcc4a237902f2156e3ea5fd61c6fe35c60925354",
           "importNames": [
             {
               "form": "import",
@@ -974,7 +990,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 2,
+          "reads": 3,
           "where": [
             "caller"
           ],
@@ -988,14 +1004,14 @@
           "writes": 1
         }
       ],
-      "outsideReads": 3,
+      "outsideReads": 4,
       "outsideWrites": 1,
       "role": "code",
       "testRunners": [
         "node",
         "node --test"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -1007,7 +1023,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0cbe018caf130ddeca1020b67ec8720dd656dcf02c4f75d9490597c6c9bafcbb",
+          "hash": "5e557925f75d578ec6299bea8ec40e455d83d03798261811a893afcb1eee476e",
           "importNames": [
             {
               "form": "import",
@@ -1063,12 +1079,76 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "295b7f6c7f2145177af4ad2d8299e1bb8ebeec0aa43c58ec75b8d249715e2eb1",
+          "hash": "b8600a538369b01b7dab514e8b1456ce71cd5d81881ef23b3f66f119a3e76689",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "99b4d7a869319f107b175c40135b0b0a24111fe63bff898bb3da16f1439bace5",
+          "hash": "73aa7140459763a1967ee32cc865d1953c944a73f836706a7d812e96d58b429d",
           "path": "site/package.json"
+        },
+        {
+          "hash": "c99fcb2deb18aefc10f5dea9998860b9647d00f8664789de57856de4b98a22b7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -1266,7 +1346,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "95cdb6108d711ffd143acdacd19e4e09b079af5562a416dd7a5da558a865f1eb",
+          "hash": "f4d8e673e7cbf2d004886507a5cb8dbab9de829d0fb1fabc760eb547a1b765fa",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -1293,7 +1373,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "11aaf0e89ac016844e447eae544955372cc538978d395aaae74519dee384feb8",
+          "hash": "ba9942ad54cb9748b53595d220101a1fe295a39f06ca0e3a3f86b868ca9b5ba4",
           "importNames": [
             {
               "form": "import",
@@ -1340,7 +1420,10 @@
           "path": "tests/package.json"
         },
         {
-          "hash": "3a7530a486afb154c0540fc926035e50d661a83aed250c7f54b6015fa0f773d2",
+          "hash": "da5e8e6e7d07996c9f72d9d73ea9592eb8c7a0d4593b2c7466ff337b19a124b0",
+          "importsFiles": [
+            "scripts/validate.mjs"
+          ],
           "path": "tests/registry-integrity.test.mjs",
           "testFramework": "node --test"
         },
@@ -1372,7 +1455,7 @@
         {
           "entry": "makeFakeGh",
           "entryRule": 1,
-          "hash": "b78758acddecc263f103d756eeb492399d2c5439580de0174751ad6e4d2eb97f",
+          "hash": "d438569baa2f1e877605993142289e44c507de15d0cf38e009964dc6f97ce53f",
           "importsFiles": [
             "scripts/submission-guard.mjs"
           ],
@@ -2780,7 +2863,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         }
       ],
       "readers": [],
@@ -3411,8 +3494,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f",
-    "tracked": 110
+    "commit": "936715ef9a8e622ed3961a528b2bb72b12d62d64",
+    "tracked": 112
   },
   "landings": [
     {
@@ -3584,6 +3667,12 @@
           "by": "scripts/validate.mjs",
           "call": "readFile",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/registry-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "curation/featured.json",
@@ -3936,6 +4025,12 @@
           "by": "scripts/validate.mjs",
           "call": "readFile",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/registry-integrity.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "schema/featured.schema.json",
@@ -3960,6 +4055,12 @@
         },
         {
           "by": "tests/fuzz.property.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/registry-integrity.test.mjs",
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
@@ -4167,8 +4268,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.4.1",
-      "version": "2.4.1",
+      "range": "^2.4.2",
+      "version": "2.4.2",
       "versionFrom": "site/package-lock.json"
     },
     {

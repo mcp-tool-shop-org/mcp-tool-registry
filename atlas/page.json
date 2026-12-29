@@ -72,64 +72,46 @@
     "fileCounts": {
       "added": 2,
       "assigned": 0,
-      "changed": 17,
+      "changed": 13,
       "moved": 0,
-      "parts": 7,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.",
+        "kind": "landing",
+        "sentence": "curation/featured.json is now also read by tests/registry-integrity.test.mjs.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/starlight-contrast.test.mjs",
-          "tests/submission-guard.test.mjs"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "tests/starlight-contrast.test.mjs",
-          "tests/submission-guard.test.mjs"
+          "curation/featured.json",
+          "tests/registry-integrity.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": ".github/workflows/operations.yml is now read by tests/submission-guard.test.mjs.",
+        "sentence": "schema/featured.schema.json is now also read by tests/registry-integrity.test.mjs.",
         "subjects": [
-          ".github/workflows/operations.yml",
-          "tests/submission-guard.test.mjs"
+          "schema/featured.schema.json",
+          "tests/registry-integrity.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "scripts/submission-guard.mjs is now read by tests/submission-guard.test.mjs.",
+        "sentence": "schema/registry.schema.json is now also read by tests/registry-integrity.test.mjs.",
         "subjects": [
-          "scripts/submission-guard.mjs",
-          "tests/submission-guard.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/src/styles/starlight-custom.css is now read by tests/starlight-contrast.test.mjs.",
-        "subjects": [
-          "site/src/styles/starlight-custom.css",
-          "tests/starlight-contrast.test.mjs"
+          "schema/registry.schema.json",
+          "tests/registry-integrity.test.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 17 changed content, across 7 parts.",
+        "sentence": "2 files added and 13 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f",
-      "generatedAt": "2026-12-08T11:35:44.468Z"
+      "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f",
+      "generatedAt": "2026-12-29T17:51:37.136Z"
     },
     "unchanged": false
   },
@@ -138,9 +120,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f",
+  "commit": "936715ef9a8e622ed3961a528b2bb72b12d62d64",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly JavaScript (21 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.",
+  "derived": "13 parts, mostly JavaScript (21 files), Astro (3), CSS (2) and TypeScript (2). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.",
   "doors": [
     {
       "checks": [],
@@ -424,7 +406,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         }
       ],
       "runs": [
@@ -570,11 +552,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-29T17:51:37.136Z",
+  "generatedAt": "2026-12-29T22:08:22.087Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "2 reads go to a path their caller passes, not to this repository.",
+    "3 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -621,7 +603,7 @@
   "summaryFrom": null,
   "testFiles": 7,
   "testedBy": {
-    "scripts": 3
+    "scripts": 4
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

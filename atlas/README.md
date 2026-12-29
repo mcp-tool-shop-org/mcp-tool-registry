@@ -1,19 +1,17 @@
 # mcp-tool-registry: how it works
 
-Mapped at 2026-12-29 from commit 3d2f26a by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit 936715e by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly JavaScript (21 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.
+13 parts, mostly JavaScript (21 files), Astro (3), CSS (2) and TypeScript (2). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.
 
-## What changed since 2026-12-08 (d46a96e)
+## What changed since 2026-12-29 (3d2f26a)
 
-- CI now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.
-- Publish to npm now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.
-- .github/workflows/operations.yml is now read by tests/submission-guard.test.mjs.
-- scripts/submission-guard.mjs is now read by tests/submission-guard.test.mjs.
-- site/src/styles/starlight-custom.css is now read by tests/starlight-contrast.test.mjs.
-- 2 files added and 17 changed content, across 7 parts.
+- curation/featured.json is now also read by tests/registry-integrity.test.mjs.
+- schema/featured.schema.json is now also read by tests/registry-integrity.test.mjs.
+- schema/registry.schema.json is now also read by tests/registry-integrity.test.mjs.
+- 2 files added and 13 changed content, across 4 parts.
 
 ## What comes in
 
@@ -104,7 +102,7 @@ Read those in order to follow one pull request end to end.
 
 - 2 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 2 reads go to a path their caller passes, not to this repository.
+- 3 reads go to a path their caller passes, not to this repository.
 - 1 write and 1 read go to a temporary directory, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

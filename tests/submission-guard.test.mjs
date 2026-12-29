@@ -1,5 +1,6 @@
 // tests/submission-guard.test.mjs
-// Verifies submission PR ownership, bot-authored PR limits, and workflow hardening
+// Verifies submission PR ownership, bot-authored PR limits, batched lookups,
+// same-issue tool-ID edit protection, and workflow hardening
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
@@ -10,6 +11,7 @@ import { fileURLToPath } from "node:url"
 import {
   extractLinkedIssueNumbers,
   evaluateSubmissionGuard,
+  fetchIssueAuthorsBatch,
   runSubmissionGuard
 } from "../scripts/submission-guard.mjs"
 
@@ -51,6 +53,25 @@ if (args[0] === "issue" && args[1] === "list") {
   process.stdout.write(JSON.stringify(fixtures.openIssues || []))
 } else if (args[0] === "pr" && args[1] === "list") {
   process.stdout.write(JSON.stringify(fixtures.openPrs || []))
+} else if (args[0] === "repo" && args[1] === "view") {
+  const repo = fixtures.repo || { owner: { login: "mcp-tool-shop-org" }, name: "mcp-tool-registry" }
+  process.stdout.write(JSON.stringify(repo))
+} else if (args[0] === "api" && args[1] === "graphql") {
+  const queryArg = args.find(a => a.startsWith("query=")) || ""
+  const repository = {}
+  const errors = []
+  for (const match of queryArg.matchAll(/i(\\d+):\\s*issue\\(number:\\s*(\\d+)\\)/g)) {
+    const num = match[2]
+    const author = (fixtures.issueAuthors || {})[num]
+    if (!author) {
+      repository[\`i\${num}\`] = null
+      errors.push({ message: \`Could not resolve to an Issue with the number of \${num}.\` })
+    } else {
+      repository[\`i\${num}\`] = { number: Number(num), author: { login: author } }
+    }
+  }
+  const payload = errors.length > 0 ? { data: { repository }, errors } : { data: { repository } }
+  process.stdout.write(JSON.stringify(payload))
 } else if (args[0] === "issue" && args[1] === "view") {
   const num = args[2]
   const author = (fixtures.issueAuthors || {})[num]
@@ -148,7 +169,7 @@ describe("extractLinkedIssueNumbers", () => {
   })
 })
 
-describe("evaluateSubmissionGuard (Insight 49e2b9cd)", () => {
+describe("evaluateSubmissionGuard (Insight 49e2b9cd & 9e7bf2b4)", () => {
   const existingPrLegacy = {
     number: 10,
     headRefName: "tool/existing-open-pr-marker-id",
@@ -179,7 +200,7 @@ describe("evaluateSubmissionGuard (Insight 49e2b9cd)", () => {
     }
   })
 
-  it("allows contributor-a editing issue #9 that owns open PR #10", () => {
+  it("allows contributor-a editing issue #9 that owns open PR #10 with matching TOOL_ID", () => {
     for (const pr of [existingPrLegacy, existingPrScoped]) {
       const result = evaluateSubmissionGuard({
         author: "contributor-a",
@@ -194,6 +215,43 @@ describe("evaluateSubmissionGuard (Insight 49e2b9cd)", () => {
       assert.equal(result.activeIssues.length, 0)
       assert.equal(result.activePrs.length, 0)
     }
+  })
+
+  it("rejects same-issue TOOL_ID edit when open PR #10 belongs to a different tool ID (Insight 9e7bf2b4)", () => {
+    for (const issueAuthors of [{ 9: "contributor-a" }, {}]) {
+      const result = evaluateSubmissionGuard({
+        author: "contributor-a",
+        issueNumber: 9,
+        toolId: "new-squatted-tool-id",
+        openIssues: [{ number: 9 }],
+        openPrs: [existingPrScoped],
+        issueAuthors
+      })
+      assert.equal(result.allowed, false)
+      assert.equal(result.activePrs.length, 1)
+      assert.equal(result.activePrs[0].number, 10)
+      assert.match(result.message, /one active submission at a time/i)
+      assert.match(result.message, /PR #10/)
+    }
+  })
+
+  it("rejects same-issue edit when a PR closes the issue on a mismatched issue-scoped branch", () => {
+    const result = evaluateSubmissionGuard({
+      author: "contributor-a",
+      issueNumber: 9,
+      toolId: "existing-open-pr-marker-id",
+      openIssues: [{ number: 9 }],
+      openPrs: [
+        {
+          ...existingPrScoped,
+          headRefName: "tool/existing-open-pr-marker-id-issue-99"
+        }
+      ],
+      issueAuthors: { 9: "contributor-a" }
+    })
+    assert.equal(result.allowed, false)
+    assert.equal(result.toolConflicts.length, 1)
+    assert.equal(result.activePrs.length, 1)
   })
 
   it("rejects contributor-a opening a second issue #12 for a different TOOL_ID while bot-authored PR #10 is open", () => {
@@ -257,6 +315,66 @@ describe("evaluateSubmissionGuard (Insight 49e2b9cd)", () => {
   })
 })
 
+describe("fetchIssueAuthorsBatch (Insight c41cfdd0)", () => {
+  it("returns empty object without calling gh when no issues need lookup", () => {
+    const authors = fetchIssueAuthorsBatch([], {
+      runGh: () => {
+        throw new Error("gh should not be called")
+      }
+    })
+    assert.deepEqual(authors, {})
+  })
+
+  it("chunks >100 issue lookups into batched GraphQL calls and falls back to gh repo view", () => {
+    const calls = []
+    const issueNumbers = Array.from({ length: 120 }, (_, i) => i + 1)
+    const authors = fetchIssueAuthorsBatch(issueNumbers, {
+      env: {},
+      runGh: args => {
+        calls.push(args)
+        if (args[0] === "repo" && args[1] === "view") {
+          return JSON.stringify({
+            owner: { login: "mcp-tool-shop-org" },
+            name: "mcp-tool-registry"
+          })
+        }
+        if (args[0] === "api" && args[1] === "graphql") {
+          const query = args.find(a => a.startsWith("query="))
+          const repository = {}
+          for (const m of query.matchAll(/i(\d+): issue\(number: (\d+)\)/g)) {
+            repository[`i${m[1]}`] = {
+              number: Number(m[2]),
+              author: { login: `user-${m[2]}` }
+            }
+          }
+          return JSON.stringify({ data: { repository } })
+        }
+        throw new Error(`Unexpected call: ${args.join(" ")}`)
+      }
+    })
+
+    // 1 repo view + 2 GraphQL batches (100 + 20) instead of 120 serial calls
+    assert.equal(calls.length, 3)
+    assert.equal(authors[1], "user-1")
+    assert.equal(authors[120], "user-120")
+  })
+
+  it("fails closed when GraphQL returns errors", () => {
+    assert.throws(
+      () =>
+        fetchIssueAuthorsBatch([999], {
+          env: { GITHUB_REPOSITORY: "mcp-tool-shop-org/mcp-tool-registry" },
+          runGh: () =>
+            JSON.stringify({
+              data: { repository: { i999: null } },
+              errors: [{ message: "Not found" }]
+            })
+        }),
+      /GraphQL issue lookup failed/
+    )
+  })
+})
+
 describe("runSubmissionGuard validation and CLI subprocess", () => {
   it("fails closed when TOOL_ID is missing or invalid", () => {
     const missing = runSubmissionGuard(
@@ -309,6 +427,7 @@ describe("runSubmissionGuard validation and CLI subprocess", () => {
           ...process.env,
           [pathKey]: `${fakeGh.dir}${path.delimiter}${process.env[pathKey] || ""}`,
           GH_HOST: "invalid.localhost",
+          GITHUB_REPOSITORY: "mcp-tool-shop-org/mcp-tool-registry",
           ISSUE_AUTHOR: "contributor-b",
           ISSUE_NUMBER: "11",
           TOOL_ID: "existing-open-pr-marker-id"
@@ -344,7 +463,55 @@ describe("runSubmissionGuard validation and CLI subprocess", () => {
     }
   })
 
-  it("allows editing the owning issue via real CLI subprocess", () => {
+  it("blocks same-issue TOOL_ID edit bypass via real CLI subprocess (Insight 9e7bf2b4)", () => {
+    const fakeGh = makeFakeGh({
+      openIssues: [{ number: 9 }],
+      openPrs: [
+        {
+          number: 10,
+          headRefName: "tool/original-tool-issue-9",
+          body: "Automated PR generated from Issue #9.\n\nCloses #9",
+          author: { login: "app/github-actions" },
+          labels: [{ name: "auto-generated" }, { name: "needs-review" }]
+        }
+      ],
+      issueAuthors: { 9: "contributor-a" }
+    })
+
+    try {
+      const pathKey =
+        Object.keys(process.env).find(k => k.toLowerCase() === "path") || "PATH"
+      const res = spawnSync(process.execPath, [guardScript], {
+        cwd: rootDir,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          [pathKey]: `${fakeGh.dir}${path.delimiter}${process.env[pathKey] || ""}`,
+          GH_HOST: "invalid.localhost",
+          GITHUB_REPOSITORY: "mcp-tool-shop-org/mcp-tool-registry",
+          ISSUE_AUTHOR: "contributor-a",
+          ISSUE_NUMBER: "9",
+          TOOL_ID: "different-squatted-tool"
+        }
+      })
+
+      assert.equal(
+        res.status,
+        1,
+        `stderr: ${res.stderr}\nstdout: ${res.stdout}`
+      )
+      const calls = fakeGh.readCalls()
+      const commentCall = calls.find(
+        c => c.args[0] === "issue" && c.args[1] === "comment"
+      )
+      assert.ok(commentCall, "Expected gh issue comment call")
+      assert.match(commentCall.commentBody, /PR #10/)
+    } finally {
+      fakeGh.cleanup()
+    }
+  })
+
+  it("allows editing the owning issue with matching TOOL_ID via real CLI subprocess", () => {
     const fakeGh = makeFakeGh({
       openIssues: [{ number: 9 }],
       openPrs: [
@@ -369,6 +536,7 @@ describe("runSubmissionGuard validation and CLI subprocess", () => {
           ...process.env,
           [pathKey]: `${fakeGh.dir}${path.delimiter}${process.env[pathKey] || ""}`,
           GH_HOST: "invalid.localhost",
+          GITHUB_REPOSITORY: "mcp-tool-shop-org/mcp-tool-registry",
           ISSUE_AUTHOR: "contributor-a",
           ISSUE_NUMBER: "9",
           TOOL_ID: "existing-open-pr-marker-id"
@@ -381,10 +549,72 @@ describe("runSubmissionGuard validation and CLI subprocess", () => {
         `stderr: ${res.stderr}\nstdout: ${res.stdout}`
       )
       const calls = fakeGh.readCalls()
-      assert.ok(calls.length >= 2, "Expected fake gh stub to be invoked")
+      assert.equal(calls.length, 2, "Expected only issue list + pr list calls")
       assert.equal(
         calls.some(c => c.args[1] === "comment" || c.args[1] === "close"),
         false
+      )
+    } finally {
+      fakeGh.cleanup()
+    }
+  })
+
+  it("resolves 100 open auto-generated PRs in 3 total gh calls (O(1) batch GraphQL, Insight c41cfdd0)", () => {
+    const openPrs = []
+    const issueAuthors = {}
+    for (let i = 1; i <= 100; i++) {
+      openPrs.push({
+        number: 1000 + i,
+        headRefName: `tool/tool-${i}-issue-${i}`,
+        body: `Automated PR generated from Issue #${i}.\n\nCloses #${i}`,
+        author: { login: "app/github-actions" },
+        labels: [{ name: "auto-generated" }]
+      })
+      issueAuthors[i] = `other-user-${i}`
+    }
+
+    const fakeGh = makeFakeGh({
+      openIssues: [{ number: 500 }],
+      openPrs,
+      issueAuthors
+    })
+
+    try {
+      const pathKey =
+        Object.keys(process.env).find(k => k.toLowerCase() === "path") || "PATH"
+      const start = Date.now()
+      const res = spawnSync(process.execPath, [guardScript], {
+        cwd: rootDir,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          [pathKey]: `${fakeGh.dir}${path.delimiter}${process.env[pathKey] || ""}`,
+          GH_HOST: "invalid.localhost",
+          GITHUB_REPOSITORY: "mcp-tool-shop-org/mcp-tool-registry",
+          ISSUE_AUTHOR: "new-contributor",
+          ISSUE_NUMBER: "500",
+          TOOL_ID: "brand-new-tool"
+        }
+      })
+      const elapsedMs = Date.now() - start
+
+      assert.equal(
+        res.status,
+        0,
+        `stderr: ${res.stderr}\nstdout: ${res.stdout}`
+      )
+      const calls = fakeGh.readCalls()
+      // 1 gh issue list + 1 gh pr list + 1 batched gh api graphql = 3 calls (down from 102)
+      assert.equal(calls.length, 3, `Expected 3 gh calls, got ${calls.length}`)
+      assert.equal(
+        calls.some(c => c.args[0] === "issue" && c.args[1] === "view"),
+        false,
+        "Must not spawn serial gh issue view subprocesses"
+      )
+      assert.equal(calls[2].args[0], "api")
+      assert.equal(calls[2].args[1], "graphql")
+      console.log(
+        `[bench] 100 open auto-generated PRs: ${calls.length} gh calls in ${elapsedMs}ms`
       )
     } finally {
       fakeGh.cleanup()
