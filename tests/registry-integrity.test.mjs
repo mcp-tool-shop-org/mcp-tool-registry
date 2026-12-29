@@ -5,6 +5,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "fs"
 import { join, dirname } from "path"
 import { fileURLToPath } from "url"
+import { validateRegistryData } from "../scripts/validate.mjs"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const rootDir = join(__dirname, "..")
@@ -160,5 +161,127 @@ describe("version alignment", () => {
       changelog.includes(`[${pkg.version}]`),
       `CHANGELOG missing entry for v${pkg.version}`
     )
+  })
+})
+
+describe("validateRegistryData caching", () => {
+  const registrySchema = JSON.parse(
+    readFileSync(join(rootDir, "schema", "registry.schema.json"), "utf-8")
+  )
+  const featuredSchema = JSON.parse(
+    readFileSync(join(rootDir, "schema", "featured.schema.json"), "utf-8")
+  )
+  const featured = JSON.parse(
+    readFileSync(join(rootDir, "curation", "featured.json"), "utf-8")
+  )
+
+  it("returns identical results across repeated calls with the same schemas", () => {
+    const validFirst = validateRegistryData(registry, registrySchema, {
+      featured,
+      featuredSchema
+    })
+    const validSecond = validateRegistryData(registry, registrySchema, {
+      featured,
+      featuredSchema
+    })
+    assert.deepEqual(validFirst, {
+      valid: true,
+      schemaErrors: [],
+      invariantErrors: []
+    })
+    assert.deepEqual(validSecond, validFirst)
+
+    const invalidRegistry = { schema_version: "1.0.0" }
+    const invalidFirst = validateRegistryData(invalidRegistry, registrySchema)
+    const invalidSecond = validateRegistryData(invalidRegistry, registrySchema)
+    assert.equal(invalidFirst.valid, false)
+    assert.deepEqual(invalidSecond, invalidFirst)
+
+    const invalidFeatured = { featured: "not-an-array" }
+    const featFirst = validateRegistryData(registry, registrySchema, {
+      featured: invalidFeatured,
+      featuredSchema
+    })
+    const featSecond = validateRegistryData(registry, registrySchema, {
+      featured: invalidFeatured,
+      featuredSchema
+    })
+    assert.equal(featFirst.valid, false)
+    assert.deepEqual(featSecond, featFirst)
+  })
+
+  it("returns a shallow copy of schemaErrors so caller mutation cannot corrupt cache", () => {
+    const invalidRegistry = { schema_version: "1.0.0" }
+    const first = validateRegistryData(invalidRegistry, registrySchema)
+    const expectedLength = first.schemaErrors.length
+    assert.ok(expectedLength > 0)
+    first.schemaErrors.push({ keyword: "mutated" })
+
+    const second = validateRegistryData(invalidRegistry, registrySchema)
+    assert.equal(second.schemaErrors.length, expectedLength)
+    assert.ok(!second.schemaErrors.some(e => e.keyword === "mutated"))
+
+    const invalidFeatured = { featured: 123 }
+    const featFirst = validateRegistryData(registry, registrySchema, {
+      featured: invalidFeatured,
+      featuredSchema
+    })
+    const expectedFeatLength = featFirst.schemaErrors.length
+    assert.ok(expectedFeatLength > 0)
+    featFirst.schemaErrors.push({ keyword: "mutated-featured" })
+
+    const featSecond = validateRegistryData(registry, registrySchema, {
+      featured: invalidFeatured,
+      featuredSchema
+    })
+    assert.equal(featSecond.schemaErrors.length, expectedFeatLength)
+    assert.ok(
+      !featSecond.schemaErrors.some(e => e.keyword === "mutated-featured")
+    )
+  })
+
+  it("compiles distinct schema objects independently without $id collisions", () => {
+    const sharedId = "https://example.com/shared-test-schema.json"
+    const schemaA = {
+      $id: sharedId,
+      type: "object",
+      required: ["alpha"],
+      properties: { alpha: { type: "string" } }
+    }
+    const schemaB = {
+      $id: sharedId,
+      type: "object",
+      required: ["beta"],
+      properties: { beta: { type: "number" } }
+    }
+
+    assert.equal(validateRegistryData({ alpha: "ok" }, schemaA).valid, true)
+    assert.equal(validateRegistryData({ beta: 42 }, schemaA).valid, false)
+    assert.equal(validateRegistryData({ beta: 42 }, schemaB).valid, true)
+    assert.equal(validateRegistryData({ alpha: "ok" }, schemaB).valid, false)
+    // Verify schemaA cache entry remains intact
+    assert.equal(validateRegistryData({ alpha: "ok" }, schemaA).valid, true)
+  })
+
+  it("supports boolean JSON schemas without throwing WeakMap errors", () => {
+    assert.deepEqual(validateRegistryData(registry, true), {
+      valid: true,
+      schemaErrors: [],
+      invariantErrors: []
+    })
+    const rejected = validateRegistryData(registry, false)
+    assert.equal(rejected.valid, false)
+    assert.ok(rejected.schemaErrors.length > 0)
+
+    assert.deepEqual(
+      validateRegistryData(registry, true, { featured, featuredSchema: true }),
+      { valid: true, schemaErrors: [], invariantErrors: [] }
+    )
+    const rejectedFeatured = validateRegistryData(registry, true, {
+      featured,
+      featuredSchema: false
+    })
+    assert.equal(rejectedFeatured.valid, false)
+    assert.ok(rejectedFeatured.schemaErrors.length > 0)
   })
 })
