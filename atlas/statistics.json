@@ -1,7 +1,13 @@
 {
   "authorship": {
     "parts": [],
-    "places": []
+    "places": [
+      {
+        "byPeople": 6,
+        "commits": 6,
+        "target": "registry.json"
+      }
+    ]
   },
   "boundaries": [
     {
@@ -145,7 +151,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -179,7 +185,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -211,7 +217,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     }
   ],
@@ -219,19 +225,34 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 8,
-        "lines": 25,
-        "path": ".github/workflows/ci.yml"
-      },
-      {
-        "commits": 2,
-        "lines": 7,
-        "path": ".github/workflows/operations.yml"
+        "commits": 1,
+        "lines": 15,
+        "path": ".github/CODEOWNERS"
       },
       {
         "commits": 1,
-        "lines": 37,
+        "lines": 20,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 9,
+        "lines": 94,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 3,
+        "lines": 91,
+        "path": ".github/workflows/operations.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 54,
         "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 162,
+        "path": ".github/workflows/publish.yml"
       },
       {
         "commits": 1,
@@ -255,7 +276,12 @@
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 16,
+        "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 2,
+        "lines": 122,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -264,8 +290,18 @@
         "path": "README.hi.md"
       },
       {
-        "commits": 6,
-        "lines": 268,
+        "commits": 2,
+        "lines": 2,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 7,
+        "lines": 328,
         "path": "atlas/README.md"
       },
       {
@@ -274,23 +310,23 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 6,
-        "lines": 1221,
+        "commits": 7,
+        "lines": 1496,
         "path": "atlas/page.json"
       },
       {
-        "commits": 6,
-        "lines": 822,
+        "commits": 7,
+        "lines": 965,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 6,
-        "lines": 5250,
+        "commits": 7,
+        "lines": 6238,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 4,
+        "lines": 5,
         "path": "bundles/agents.json"
       },
       {
@@ -299,8 +335,8 @@
         "path": "bundles/core.json"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 5,
         "path": "bundles/evaluation.json"
       },
       {
@@ -309,13 +345,13 @@
         "path": "bundles/ops.json"
       },
       {
-        "commits": 2,
-        "lines": 58,
+        "commits": 6,
+        "lines": 134,
         "path": "dist/REGISTRY_HEALTH.md"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 6,
+        "lines": 52,
         "path": "dist/derived.meta.json"
       },
       {
@@ -324,34 +360,89 @@
         "path": "dist/featured.json"
       },
       {
-        "commits": 2,
-        "lines": 1180,
+        "commits": 6,
+        "lines": 1404,
         "path": "dist/registry.index.json"
       },
       {
-        "commits": 2,
-        "lines": 46,
+        "commits": 6,
+        "lines": 59,
         "path": "dist/registry.llms.txt"
       },
       {
-        "commits": 2,
-        "lines": 150,
+        "commits": 6,
+        "lines": 254,
         "path": "dist/registry.report.json"
       },
       {
-        "commits": 6,
-        "lines": 775,
+        "commits": 1,
+        "lines": 52,
+        "path": "eslint.config.mjs"
+      },
+      {
+        "commits": 8,
+        "lines": 1814,
         "path": "package-lock.json"
       },
       {
-        "commits": 4,
-        "lines": 19,
+        "commits": 6,
+        "lines": 32,
         "path": "package.json"
       },
       {
-        "commits": 2,
-        "lines": 59,
+        "commits": 6,
+        "lines": 155,
         "path": "registry.json"
+      },
+      {
+        "commits": 1,
+        "lines": 145,
+        "path": "scripts/build-bundles.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 247,
+        "path": "scripts/build-derived.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "scripts/build-site.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 280,
+        "path": "scripts/health-report.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 176,
+        "path": "scripts/patch-registry.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 237,
+        "path": "scripts/policy-check.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 249,
+        "path": "scripts/query.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "scripts/submission-guard.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 255,
+        "path": "scripts/validate.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "scripts/verify-pack.mjs"
       },
       {
         "commits": 2,
@@ -359,14 +450,24 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 8354,
+        "commits": 5,
+        "lines": 8363,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 9,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 491,
+        "path": "tests/fuzz.property.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "tests/package.json"
       },
       {
         "commits": 1,
@@ -377,11 +478,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-08T11:35:44.468Z",
+  "generatedAt": "2026-12-29T17:51:37.136Z",
   "generatedFrom": {
-    "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f"
+    "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -395,76 +496,188 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
+    },
+    {
+      "a": "dist/REGISTRY_HEALTH.md",
+      "b": "dist/derived.meta.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/REGISTRY_HEALTH.md",
+      "b": "dist/registry.index.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/REGISTRY_HEALTH.md",
+      "b": "dist/registry.llms.txt",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/REGISTRY_HEALTH.md",
+      "b": "dist/registry.report.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/REGISTRY_HEALTH.md",
+      "b": "registry.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "dist/derived.meta.json",
+      "b": "dist/registry.index.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/derived.meta.json",
+      "b": "dist/registry.llms.txt",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/derived.meta.json",
+      "b": "dist/registry.report.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/derived.meta.json",
+      "b": "registry.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "dist/registry.index.json",
+      "b": "dist/registry.llms.txt",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/registry.index.json",
+      "b": "dist/registry.report.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/registry.index.json",
+      "b": "registry.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "dist/registry.llms.txt",
+      "b": "dist/registry.report.json",
+      "either": 6,
+      "shared": 6,
+      "strength": 1
+    },
+    {
+      "a": "dist/registry.llms.txt",
+      "b": "registry.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "dist/registry.report.json",
+      "b": "registry.json",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "package-lock.json",
+      "b": "package.json",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 28.25,
+    "appliedChangesetLimit": 28.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -472,17 +685,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-07T11:39:54-05:00",
-    "inScopeFiles": 113,
+    "floorTrigger": "revision-depth",
+    "headDate": "2026-12-17T13:21:47-05:00",
+    "inScopeFiles": 115,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 23,
+    "qualifyingCommits": 30,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T16:39:54.000Z",
+    "since": "2026-06-20T18:21:47.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

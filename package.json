@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:code": "eslint --max-warnings 0 scripts tests eslint.config.mjs",
-    "test:unit": "node --test tests/registry-integrity.test.mjs",
+    "test:unit": "node --test tests/registry-integrity.test.mjs tests/starlight-contrast.test.mjs tests/submission-guard.test.mjs",
     "test:fuzz": "node --test tests/fuzz.property.test.js",
     "test": "npm run validate && npm run policy && npm run check:compat && npm run report:health && npm run test:unit && npm run test:fuzz",
     "lint": "npm run lint:code && npm run format:check && npm run test",
