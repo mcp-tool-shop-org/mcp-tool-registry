@@ -10,6 +10,8 @@ const AUTHOR_RE = /^[a-zA-Z0-9-]+(\[bot\])?$/
 const ISSUE_NUMBER_RE = /^[1-9]\d*$/
 const TOOL_ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const CLOSES_ISSUE_RE = /\bCloses #(\d+)\b/g
+const REPO_SLUG_RE = /^([a-zA-Z0-9._-]+)\/([a-zA-Z0-9._-]+)$/
+const ISSUE_LOOKUP_BATCH_SIZE = 100
 
 export function extractLinkedIssueNumbers(body) {
   if (typeof body !== "string" || body.length === 0) return []
@@ -35,6 +37,13 @@ function hasLabel(item, labelName) {
 function sameLogin(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false
   return a.toLowerCase() === b.toLowerCase()
+}
+
+function isSameSubmissionPr(pr, issueNum, toolId) {
+  const head = pr.headRefName || ""
+  return (
+    head === `tool/${toolId}` || head === `tool/${toolId}-issue-${issueNum}`
+  )
 }
 
 export function evaluateSubmissionGuard({
@@ -66,8 +75,10 @@ export function evaluateSubmissionGuard({
     const linkedIssues = extractLinkedIssueNumbers(pr.body)
     const closesCurrentIssue = linkedIssues.includes(issueNum)
 
-    // Same-issue edit allowance: PR closing this exact issue belongs to it
-    if (closesCurrentIssue) {
+    // Same-issue edit allowance: only skip when the PR belongs to both
+    // this exact issue AND the submitted tool ID (prevents editing an issue's
+    // tool ID to spawn extra PRs squatting unclaimed IDs).
+    if (closesCurrentIssue && isSameSubmissionPr(pr, issueNum, toolId)) {
       continue
     }
 
@@ -87,7 +98,10 @@ export function evaluateSubmissionGuard({
 
     if (hasLabel(pr, "auto-generated")) {
       const authoredLinkedIssue = linkedIssues.some(num => {
-        const linkedAuthor = issueAuthors[num] ?? issueAuthors[String(num)]
+        const linkedAuthor =
+          issueAuthors[num] ??
+          issueAuthors[String(num)] ??
+          (num === issueNum ? author : undefined)
         return sameLogin(linkedAuthor, author)
       })
       if (authoredLinkedIssue) {
@@ -151,6 +165,79 @@ function defaultRunGh(args) {
     if (error.stderr) console.error(error.stderr)
     throw error
   }
+}
+
+function resolveRepository(env, runGh) {
+  const repoEnv = env.GITHUB_REPOSITORY
+  if (repoEnv) {
+    const match = REPO_SLUG_RE.exec(repoEnv)
+    if (match) {
+      return { owner: match[1], name: match[2] }
+    }
+  }
+  const repoJson = runGh(["repo", "view", "--json", "owner,name"])
+  const repoData = JSON.parse(repoJson)
+  const owner = repoData?.owner?.login
+  const name = repoData?.name
+  if (
+    typeof owner !== "string" ||
+    typeof name !== "string" ||
+    !REPO_SLUG_RE.test(`${owner}/${name}`)
+  ) {
+    throw new Error("Could not determine repository owner/name for lookup.")
+  }
+  return { owner, name }
+}
+
+export function fetchIssueAuthorsBatch(
+  issueNumbers,
+  { env = process.env, runGh = defaultRunGh } = {}
+) {
+  const uniqueNumbers = [
+    ...new Set(issueNumbers.filter(n => Number.isSafeInteger(n) && n > 0))
+  ]
+  if (uniqueNumbers.length === 0) return {}
+
+  const { owner, name } = resolveRepository(env, runGh)
+  const issueAuthors = {}
+
+  for (let i = 0; i < uniqueNumbers.length; i += ISSUE_LOOKUP_BATCH_SIZE) {
+    const batch = uniqueNumbers.slice(i, i + ISSUE_LOOKUP_BATCH_SIZE)
+    const fields = batch
+      .map(num => `i${num}: issue(number: ${num}) { number author { login } }`)
+      .join("\n")
+    const query = `query($owner: String!, $repo: String!) {\n  repository(owner: $owner, name: $repo) {\n${fields}\n  }\n}`
+
+    const responseJson = runGh([
+      "api",
+      "graphql",
+      "-f",
+      `owner=${owner}`,
+      "-f",
+      `repo=${name}`,
+      "-f",
+      `query=${query}`
+    ])
+    const response = JSON.parse(responseJson)
+    if (Array.isArray(response?.errors) && response.errors.length > 0) {
+      const msg = response.errors
+        .map(e => e?.message || "GraphQL error")
+        .join("; ")
+      throw new Error(`GraphQL issue lookup failed: ${msg}`)
+    }
+    const repoNode = response?.data?.repository
+    if (!repoNode || typeof repoNode !== "object") {
+      throw new Error("GraphQL issue lookup returned no repository data.")
+    }
+    for (const num of batch) {
+      const issueData = repoNode[`i${num}`]
+      if (issueData?.author?.login) {
+        issueAuthors[num] = issueData.author.login
+      }
+    }
+  }
+
+  return issueAuthors
 }
 
 export function runSubmissionGuard(env = process.env, deps = {}) {
@@ -217,31 +304,23 @@ export function runSubmissionGuard(env = process.env, deps = {}) {
     ])
     const openPrs = JSON.parse(prsJson)
 
-    // 3. Resolve linked issue authors for open auto-generated PRs (excluding current issue)
-    const issueAuthors = {}
+    // 3. Batch-resolve linked issue authors for open auto-generated PRs
     const linkedIssuesToLookup = new Set()
     for (const pr of openPrs) {
       if (!hasLabel(pr, "auto-generated")) continue
       const linkedIssues = extractLinkedIssueNumbers(pr.body)
-      if (linkedIssues.includes(issueNum)) continue
       for (const num of linkedIssues) {
-        linkedIssuesToLookup.add(num)
+        if (num !== issueNum) {
+          linkedIssuesToLookup.add(num)
+        }
       }
     }
 
-    for (const num of linkedIssuesToLookup) {
-      const issueJson = runGh([
-        "issue",
-        "view",
-        String(num),
-        "--json",
-        "author"
-      ])
-      const issueData = JSON.parse(issueJson)
-      if (issueData?.author?.login) {
-        issueAuthors[num] = issueData.author.login
-      }
-    }
+    const issueAuthors = fetchIssueAuthorsBatch([...linkedIssuesToLookup], {
+      env,
+      runGh
+    })
+    issueAuthors[issueNum] = author
 
     const decision = evaluateSubmissionGuard({
       author,
