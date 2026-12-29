@@ -157,16 +157,18 @@ jobs:
         env:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          TOOL_ID: ${{ steps.parse.outputs.tool_id }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/submission-guard.mjs
 
       - name: Create Branch
         env:
           TOOL_ID: ${{ steps.parse.outputs.tool_id }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "tool/${TOOL_ID}"
+          git checkout -b "tool/${TOOL_ID}-issue-${ISSUE_NUMBER}"
 
       - name: Patch Registry
         env:
@@ -189,7 +191,11 @@ jobs:
       - name: Push Branch
         env:
           TOOL_ID: ${{ steps.parse.outputs.tool_id }}
-        run: git push -f origin "tool/${TOOL_ID}"
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          BRANCH="tool/${TOOL_ID}-issue-${ISSUE_NUMBER}"
+          git fetch origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 2>/dev/null || true
+          git push --force-with-lease origin "${BRANCH}"
 
       - name: Create Pull Request
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -199,8 +205,9 @@ jobs:
           script: |
             const { repo, owner } = context.repo;
             const toolId = process.env.TOOL_ID;
-            const head = `tool/${toolId}`;
+            const head = `tool/${toolId}-issue-${context.issue.number}`;
             const base = 'main';
+            const closesPattern = new RegExp(`\\bCloses #${context.issue.number}\\b`);
 
             // Check if PR exists
             const existing = await github.rest.pulls.list({
@@ -210,7 +217,14 @@ jobs:
             let prNumber;
 
             if (existing.data.length > 0) {
-              prNumber = existing.data[0].number;
+              const existingPr = existing.data[0];
+              if (!closesPattern.test(existingPr.body || "")) {
+                core.setFailed(
+                  `Refusing to reuse PR #${existingPr.number} on branch ${head}: body does not link to issue #${context.issue.number}.`
+                );
+                return;
+              }
+              prNumber = existingPr.number;
               console.log(`PR #${prNumber} already exists`);
             } else {
               const association = context.payload.issue.author_association;

@@ -33,7 +33,7 @@
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "5c85dd49dcd5e39219b72770724478db0c5599a74ddf9a14655e28941173c043",
+          "hash": "647d18c822d81f5339a51c711de6de9ea25bd0a0d4c6e4c9a31ca5ab6e619ea6",
           "path": ".github/workflows/operations.yml"
         },
         {
@@ -114,7 +114,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4161350f465ebdedf20ce532491ad0b952ffb1817909d09cce0e9c3b4b745028",
+          "hash": "4b62bd9c3976c11840c07b0f0e1bb351e4bbcbc01d49d0d69fa1c59ad9c13c56",
           "path": "bundles/agents.json"
         },
         {
@@ -122,7 +122,7 @@
           "path": "bundles/core.json"
         },
         {
-          "hash": "8c49db9e6a946234e6ad0bd9a3cf4d332c9e25b2fb7aa1056d42d2bb6ef63208",
+          "hash": "d87d965ca31dfcbb713386c783e8b388d7ef7a63f284e4feb0d261cdf8a394dd",
           "path": "bundles/evaluation.json"
         },
         {
@@ -188,7 +188,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e0d37fb22f9dc1b5d8719eea1855e5277e111b6dd54bba1fa31bc4c0ba4d00aa",
+          "hash": "70230928e4d13265604677604fde9cded68f01d2c793018269d5875a27c6cdb7",
           "path": "dist/REGISTRY_HEALTH.md"
         },
         {
@@ -212,7 +212,7 @@
           "path": "dist/capabilities.json"
         },
         {
-          "hash": "49405e75c07d57081df62e58fa1e9f92733fbc76d2463169dbe45a08c0840d05",
+          "hash": "59c5c62a3d166caa1a53c59cc7d928f2386dc7503faff4894519cc424b042fcd",
           "path": "dist/derived.meta.json"
         },
         {
@@ -220,15 +220,15 @@
           "path": "dist/featured.json"
         },
         {
-          "hash": "532cf9fb3e00faa9968c67b13d5e1b2a73ca1d9da1e96f28f5e27085d628950b",
+          "hash": "6b52020a9255811f6a87191c05580efff1a5093ac34c8b680db8740d121f8e6c",
           "path": "dist/registry.index.json"
         },
         {
-          "hash": "19edd69220bfef5acb9be17bea4d89769a0d8f79eacf7906b59d7aba24910015",
+          "hash": "05edbd42391bd91d0418c2d8001a97c5ae36a444a71684dd71bef43b7fae6e68",
           "path": "dist/registry.llms.txt"
         },
         {
-          "hash": "cdf5d9e4db03125f66f50d078e9acb6dffc67f673b33b2c142957b8deeaef090",
+          "hash": "a6de68e390918381e9678bfdbe8127a62a10401488e982dab2240d8f47986f54",
           "path": "dist/registry.report.json"
         }
       ],
@@ -361,7 +361,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "51767c8fc0077b52f2ce20d3e7145c0075a6287ae83acace0c74ddcd3a26c83c",
+          "hash": "033f56dda03d3a7968627bc1a33388da0b9764f9fa72bc860889b5c71510d8d0",
           "path": "CHANGELOG.md"
         },
         {
@@ -405,7 +405,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "f01b7524ab8809f540bc1a37f67d07486c1cfda52854d1b8e79cf80f231943a2",
+          "hash": "f63ccc737ae753e2db0d5ad0628ef845cc928d1eaec00553a14ccbfbdce82567",
           "path": "README.md"
         },
         {
@@ -481,15 +481,15 @@
           "path": "logo.png"
         },
         {
-          "hash": "39c4ad47cd429c35cebd84c7132b7469d669edc5ac15a79051d5d82aedfeb700",
+          "hash": "b72e861a16ca1962112baf8e47523b5641a20bee7558a4b6b8f6ac8562dc48ff",
           "path": "package-lock.json"
         },
         {
-          "hash": "b885e6f5249174d6664d7472853eac9fcb6c23a90c823cbbd9cf25186516888d",
+          "hash": "661ef2fb5f80769f4a788428856b2ddad23a0f7ef0d70cb23f4389e3dcc0daa5",
           "path": "package.json"
         },
         {
-          "hash": "813bc572fd134021e56c1357cc049c2a1279470e5b437e6e06f532280b0f3e61",
+          "hash": "9eb9ca061d50928e496c4479fed351c898a99e8213807371ded600bd852d51ae",
           "path": "registry.json"
         }
       ],
@@ -759,25 +759,31 @@
           "sequences": []
         },
         {
-          "entry": "runGh",
+          "entry": "runSubmissionGuard",
           "entryRule": 1,
+          "exports": [
+            "evaluateSubmissionGuard",
+            "extractLinkedIssueNumbers",
+            "runSubmissionGuard"
+          ],
           "failurePaths": [
             {
-              "in": "runGh",
+              "in": "defaultRunGh",
               "kind": "catch",
-              "line": 29
+              "line": 150
             },
             {
-              "in": "runGh",
+              "in": "defaultRunGh",
               "kind": "throw",
-              "line": 31
+              "line": 152
             },
             {
+              "in": "runSubmissionGuard",
               "kind": "catch",
-              "line": 108
+              "line": 282
             }
           ],
-          "hash": "0b05109ef5b5d049b8004239adda3721ffb1f352b0e123f619f2f77b59f7365f",
+          "hash": "9aeb1d1f706f0f49cd8c71fc16d4f7a1b904b54ed00e4a2dfd9c55501f925069",
           "path": "scripts/submission-guard.mjs",
           "sequences": []
         },
@@ -973,15 +979,23 @@
             "caller"
           ],
           "writes": 0
+        },
+        {
+          "reads": 1,
+          "where": [
+            "temp"
+          ],
+          "writes": 1
         }
       ],
-      "outsideReads": 2,
+      "outsideReads": 3,
+      "outsideWrites": 1,
       "role": "code",
       "testRunners": [
         "node",
         "node --test"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -1049,11 +1063,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
+          "hash": "295b7f6c7f2145177af4ad2d8299e1bb8ebeec0aa43c58ec75b8d249715e2eb1",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "17ed487ab5049bb52f8c5e35f77f21be7da639f1fb6a3fa70e9b02ffabfe7be6",
+          "hash": "99b4d7a869319f107b175c40135b0b0a24111fe63bff898bb3da16f1439bace5",
           "path": "site/package.json"
         },
         {
@@ -1252,7 +1266,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "51d012e49bcba75b105bdc8aa7a6d1a6733a00ace857b24423c75215ebcff631",
+          "hash": "95cdb6108d711ffd143acdacd19e4e09b079af5562a416dd7a5da558a865f1eb",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -1346,6 +1360,28 @@
           "hash": "109fa8973435984e75f581f30512b8c27b80dfb21e6da558ad732125315f4525",
           "path": "tests/site-smoke.mjs",
           "sequences": []
+        },
+        {
+          "entry": "parseCssBlocks",
+          "entryRule": 1,
+          "hash": "d832b2d68a63d5815993bf074ed55ee0822054dd3d2e90f00e185e80282c8fd2",
+          "path": "tests/starlight-contrast.test.mjs",
+          "sequences": [],
+          "testFramework": "node --test"
+        },
+        {
+          "entry": "makeFakeGh",
+          "entryRule": 1,
+          "hash": "b78758acddecc263f103d756eeb492399d2c5439580de0174751ad6e4d2eb97f",
+          "importsFiles": [
+            "scripts/submission-guard.mjs"
+          ],
+          "path": "tests/submission-guard.test.mjs",
+          "sequences": [],
+          "spawns": [
+            "scripts/submission-guard.mjs"
+          ],
+          "testFramework": "node --test"
         }
       ],
       "globs": [
@@ -1617,7 +1653,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 6
         }
       ],
       "readers": [
@@ -1893,9 +1929,29 @@
               "schedule"
             ]
           }
+        },
+        {
+          "job": "validate",
+          "path": "tests/starlight-contrast.test.mjs",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
+        },
+        {
+          "job": "validate",
+          "path": "tests/submission-guard.test.mjs",
+          "runKind": "executes",
+          "when": {
+            "except": [
+              "schedule"
+            ]
+          }
         }
       ],
-      "runsCount": 16,
+      "runsCount": 18,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1910,7 +1966,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 1,
+          "files": 3,
           "job": "validate",
           "runner": "node --test",
           "step": "6",
@@ -2949,7 +3005,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 6
         }
       ],
       "readers": [
@@ -3126,9 +3182,19 @@
           "job": "publish",
           "path": "tests/registry-integrity.test.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": "tests/starlight-contrast.test.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": "tests/submission-guard.test.mjs",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 12,
+      "runsCount": 14,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -3154,7 +3220,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 1,
+          "files": 3,
           "job": "publish",
           "runner": "node --test",
           "step": "Lint, test, and build artifacts",
@@ -3345,10 +3411,22 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d46a96e21c03afe5b24d737cf42f084e0673724f",
-    "tracked": 108
+    "commit": "3d2f26a46a83cda8229fcd118dc66932da3f447f",
+    "tracked": 110
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "tests/submission-guard.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/operations.yml",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -3905,6 +3983,18 @@
     {
       "readers": [
         {
+          "by": "tests/submission-guard.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/submission-guard.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -3923,6 +4013,18 @@
       ],
       "target": "site/src/content/docs/handbook",
       "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/starlight-contrast.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
+      "writers": []
     }
   ],
   "manifests": [
@@ -3931,7 +4033,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.1.5"
+      "version": "1.1.6"
     },
     {
       "name": "site",
@@ -4065,8 +4167,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.1",
+      "version": "2.4.1",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4112,11 +4214,11 @@
       "name": "@mcptoolshop/mcp-tool-registry",
       "purl": "pkg:npm/%40mcptoolshop/mcp-tool-registry",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-tool-registry",
-      "version": "1.1.5"
+      "version": "1.1.6"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 5,
+  "testFiles": 7,
   "unassigned": []
 }

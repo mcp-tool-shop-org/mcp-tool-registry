@@ -1,28 +1,24 @@
 # mcp-tool-registry: how it works
 
-Mapped at 2026-12-08 from commit d46a96e by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit 3d2f26a by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly JavaScript (19 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.
+13 parts, mostly JavaScript (21 files), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; CI, Publish to npm and @mcptoolshop/mcp-tool-registry each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People import @mcptoolshop/mcp-tool-registry.
 
-## What changed since 2026-12-05 (eb5614c)
+## What changed since 2026-12-08 (d46a96e)
 
-- tests now imports scripts.
-- CI's pull request trigger now also names `eslint.config.mjs`.
-- CI's push trigger now also names `eslint.config.mjs`.
-- CI now also runs scripts/policy-check.mjs, scripts/test-compat.mjs, tests/fuzz.property.test.js and 2 more.
-- And 7 more changes to doors.
-- CHANGELOG.md is now also read by .github/workflows/publish.yml.
-- bundles/core.json is now also read by tests/fuzz.property.test.js.
-- eslint.config.mjs is now read by eslint.config.mjs.
-- And 2 more new writers and readers of places.
-- 4 files added, 1 removed and 21 changed content, across 4 parts.
+- CI now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.
+- Publish to npm now also runs tests/starlight-contrast.test.mjs and tests/submission-guard.test.mjs.
+- .github/workflows/operations.yml is now read by tests/submission-guard.test.mjs.
+- scripts/submission-guard.mjs is now read by tests/submission-guard.test.mjs.
+- site/src/styles/starlight-custom.css is now read by tests/starlight-contrast.test.mjs.
+- 2 files added and 17 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 10 paths; on a push to main touching 10 paths; on a schedule (`0 0 * * 1`), Monday at 00:00 UTC; or by hand. Runs scripts/build-derived.mjs and scripts/health-report.mjs. On a schedule or by hand, it also runs scripts/build-bundles.mjs and scripts/build-site.mjs. Except on a schedule, it also runs scripts/policy-check.mjs, scripts/query.mjs, scripts/test-compat.mjs and 6 more; checks eslint.config.mjs, scripts/ and tests/.
-2. **Publish to npm.** When a tag matching `v*` is pushed; or by hand. Runs scripts/build-bundles.mjs, scripts/build-derived.mjs, scripts/health-report.mjs and 6 more; checks eslint.config.mjs, scripts/ and tests/.
+1. **CI.** On a pull request touching 10 paths; on a push to main touching 10 paths; on a schedule (`0 0 * * 1`), Monday at 00:00 UTC; or by hand. Runs scripts/build-derived.mjs and scripts/health-report.mjs. On a schedule or by hand, it also runs scripts/build-bundles.mjs and scripts/build-site.mjs. Except on a schedule, it also runs scripts/policy-check.mjs, scripts/query.mjs, scripts/test-compat.mjs and 8 more; checks eslint.config.mjs, scripts/ and tests/.
+2. **Publish to npm.** When a tag matching `v*` is pushed; or by hand. Runs scripts/build-bundles.mjs, scripts/build-derived.mjs, scripts/health-report.mjs and 8 more; checks eslint.config.mjs, scripts/ and tests/.
 3. **Operations.** On an `issues` event; on a push to main touching 5 paths; when a release is published; or by hand. On a push to main or by hand, it runs tests/site-smoke.mjs. On an `issues` event, it runs scripts/patch-registry.mjs and scripts/submission-guard.mjs. On a release event, it runs scripts/build-bundles.mjs and scripts/validate.mjs. Except on an `issues` event, it runs scripts/build-derived.mjs.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 14 * * 5`), Friday at 14:29 UTC; or by hand. Runs no file this map can see.
@@ -32,7 +28,7 @@ Mapped at 2026-12-08 from commit d46a96e by Atlas 1.28.0.
 
 1. The workflow runs scripts/build-derived.mjs and scripts/health-report.mjs in scripts.
 2. On a schedule or by hand, it also runs scripts/build-bundles.mjs and scripts/build-site.mjs.
-3. Except on a schedule, it also runs scripts/policy-check.mjs, scripts/query.mjs, scripts/test-compat.mjs and 6 more; checks eslint.config.mjs, scripts/ and tests/.
+3. Except on a schedule, it also runs scripts/policy-check.mjs, scripts/query.mjs, scripts/test-compat.mjs and 8 more; checks eslint.config.mjs, scripts/ and tests/.
 4. It writes to bundles/*.json, dist/REGISTRY_HEALTH.md, dist/capabilities.json, dist/derived.meta.json, dist/featured.json, dist/registry.index.json, dist/registry.llms.txt and dist/registry.report.json.
 5. It also writes to _site/, which is not tracked.
 6. It runs git.
@@ -44,7 +40,7 @@ Mapped at 2026-12-08 from commit d46a96e by Atlas 1.28.0.
 
 ## The other doors
 
-**Publish to npm** runs scripts/build-bundles.mjs, scripts/build-derived.mjs, scripts/health-report.mjs and 6 more, checks eslint.config.mjs, scripts/ and tests/, writes to bundles/*.json, dist/REGISTRY_HEALTH.md, dist/capabilities.json, dist/derived.meta.json, dist/featured.json, dist/registry.index.json, dist/registry.llms.txt and dist/registry.report.json, runs git, publishes to npm, and creates a GitHub release.
+**Publish to npm** runs scripts/build-bundles.mjs, scripts/build-derived.mjs, scripts/health-report.mjs and 8 more, checks eslint.config.mjs, scripts/ and tests/, writes to bundles/*.json, dist/REGISTRY_HEALTH.md, dist/capabilities.json, dist/derived.meta.json, dist/featured.json, dist/registry.index.json, dist/registry.llms.txt and dist/registry.report.json, runs git, publishes to npm, and creates a GitHub release.
 
 **Operations** runs tests/site-smoke.mjs on a push to main or by hand, runs scripts/patch-registry.mjs and scripts/submission-guard.mjs on an `issues` event, runs scripts/build-bundles.mjs and scripts/validate.mjs on a release event, runs scripts/build-derived.mjs except on an `issues` event, writes to registry.json on an `issues` event, writes to bundles/*.json on a release event, writes to dist/capabilities.json, dist/derived.meta.json, dist/featured.json, dist/registry.index.json and dist/registry.llms.txt except on an `issues` event, runs gh and git, commits registry.json and pushes to a branch for review, never to main, and opens a pull request, on an `issues` event, and publishes to npm on a release event.
 
@@ -66,7 +62,7 @@ Mapped at 2026-12-08 from commit d46a96e by Atlas 1.28.0.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -91,11 +87,12 @@ No two parts export a helper that looks alike.
 - **dist/registry.index.json** is written by scripts/build-derived.mjs.
 - **dist/registry.llms.txt** is written by scripts/build-derived.mjs.
 - **dist/registry.report.json** is written by scripts/health-report.mjs.
-- **registry.json** has a block written by scripts/patch-registry.mjs.
 
 ## Hand-authored
 
-People write .github/, .husky/, docs/ and site/. Nothing in this repository writes to them. The data in assets/, curation/, fixtures/ and schema/ is written by no code in this repository.
+People write .github/, .husky/, docs/ and site/. Nothing in this repository writes to them. The data in assets/, curation/, fixtures/ and schema/ is written by no code this map names.
+
+- **registry.json** is written by scripts/patch-registry.mjs, and by people: 6 of its 6 commits in the window are theirs.
 
 ## Where to start
 
@@ -108,6 +105,7 @@ Read those in order to follow one pull request end to end.
 - 2 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 2 reads go to a path their caller passes, not to this repository.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- 1 write and 1 read go to a temporary directory, not to this repository.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
