@@ -488,4 +488,128 @@ describe("property fuzz: patch-registry and bundle rules", () => {
       { numRuns: 150 }
     )
   })
+
+  it("evaluateBundleRules matches a linear reference matcher across edge cases", () => {
+    function linearEvaluateBundleRules(tools, ruleSet, fallbackId = "") {
+      const safeTools = Array.isArray(tools)
+        ? tools.filter(
+            t => t && typeof t === "object" && typeof t.id === "string"
+          )
+        : []
+      const toolMap = new Map()
+      for (const t of safeTools) toolMap.set(t.id, t)
+
+      const includedTools = new Set()
+      const warnings = []
+
+      if (ruleSet && Array.isArray(ruleSet.rules)) {
+        for (const rule of ruleSet.rules) {
+          if (!rule || typeof rule !== "object") continue
+          if (Array.isArray(rule.ids)) {
+            for (const id of rule.ids) {
+              if (toolMap.has(id)) includedTools.add(id)
+              else
+                warnings.push(`Rule references unknown tool ID "${String(id)}"`)
+            }
+          }
+
+          if (Array.isArray(rule.tags) && rule.tags.length > 0) {
+            const op = rule.operator || "OR"
+            for (const tool of safeTools) {
+              const toolTags = Array.isArray(tool.tags) ? tool.tags : []
+              if (op === "OR") {
+                if (rule.tags.some(t => toolTags.includes(t)))
+                  includedTools.add(tool.id)
+              } else {
+                if (rule.tags.every(t => toolTags.includes(t)))
+                  includedTools.add(tool.id)
+              }
+            }
+          }
+        }
+      }
+
+      if (ruleSet && ruleSet.exclude && typeof ruleSet.exclude === "object") {
+        if (Array.isArray(ruleSet.exclude.ids)) {
+          for (const id of ruleSet.exclude.ids) includedTools.delete(id)
+        }
+
+        if (ruleSet.exclude.deprecated === true) {
+          for (const id of Array.from(includedTools)) {
+            const tool = toolMap.get(id)
+            if (tool && tool.deprecated) includedTools.delete(id)
+          }
+        }
+      }
+
+      return {
+        bundle: {
+          id: (ruleSet && ruleSet.name) || fallbackId,
+          description: (ruleSet && ruleSet.description) || "",
+          tools: Array.from(includedTools).sort()
+        },
+        warnings
+      }
+    }
+
+    const edgeTagArb = fc.oneof(
+      fc.constantFrom("alpha", "beta", "gamma", "unknown-tag", ...PROTO_KEYS),
+      validTagArb
+    )
+    const maybeTagsArb = fc.oneof(
+      fc.array(edgeTagArb, { maxLength: 5 }),
+      fc.constant(undefined),
+      fc.constant(null),
+      fc.constant("not-an-array"),
+      fc.constant(42)
+    )
+    const ruleArb = fc.record({
+      ids: fc.oneof(
+        fc.array(fc.oneof(kebabIdArb, fc.constant("missing-id")), {
+          maxLength: 3
+        }),
+        fc.constant(undefined)
+      ),
+      tags: fc.oneof(
+        fc.constant([]),
+        fc
+          .array(edgeTagArb, { maxLength: 5 })
+          .chain(tags =>
+            fc.constantFrom(tags, [...tags, ...(tags[0] ? [tags[0]] : [])])
+          ),
+        fc.constant(undefined)
+      ),
+      operator: fc.constantFrom("OR", "AND", undefined, "", "CUSTOM")
+    })
+
+    fc.assert(
+      fc.property(
+        fc.uniqueArray(
+          fc.record({
+            id: kebabIdArb,
+            tags: maybeTagsArb,
+            deprecated: fc.boolean()
+          }),
+          { maxLength: 20, selector: t => t.id }
+        ),
+        fc.array(ruleArb, { maxLength: 6 }),
+        fc.boolean(),
+        (tools, rules, excludeDeprecated) => {
+          const excludeIds = tools
+            .filter((_, idx) => idx % 3 === 0)
+            .map(t => t.id)
+          const ruleSet = {
+            name: "equiv-bundle",
+            description: "Equivalence test",
+            rules,
+            exclude: { ids: excludeIds, deprecated: excludeDeprecated }
+          }
+          const actual = evaluateBundleRules(tools, ruleSet, "fallback")
+          const expected = linearEvaluateBundleRules(tools, ruleSet, "fallback")
+          assert.deepEqual(actual, expected)
+        }
+      ),
+      { numRuns: 250 }
+    )
+  })
 })

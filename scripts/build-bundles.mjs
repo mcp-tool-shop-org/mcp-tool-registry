@@ -13,7 +13,19 @@ export function evaluateBundleRules(tools, ruleSet, fallbackId = "") {
     ? tools.filter(t => t && typeof t === "object" && typeof t.id === "string")
     : []
   const toolMap = new Map()
-  for (const t of safeTools) toolMap.set(t.id, t)
+  const tagIndex = new Map()
+  for (const t of safeTools) {
+    toolMap.set(t.id, t)
+    if (!Array.isArray(t.tags)) continue
+    for (const tag of t.tags) {
+      let ids = tagIndex.get(tag)
+      if (!ids) {
+        ids = new Set()
+        tagIndex.set(tag, ids)
+      }
+      ids.add(t.id)
+    }
+  }
 
   const includedTools = new Set()
   const warnings = []
@@ -31,14 +43,32 @@ export function evaluateBundleRules(tools, ruleSet, fallbackId = "") {
 
       if (Array.isArray(rule.tags) && rule.tags.length > 0) {
         const op = rule.operator || "OR"
-        for (const tool of safeTools) {
-          const toolTags = Array.isArray(tool.tags) ? tool.tags : []
-          if (op === "OR") {
-            if (rule.tags.some(t => toolTags.includes(t)))
-              includedTools.add(tool.id)
-          } else {
-            if (rule.tags.every(t => toolTags.includes(t)))
-              includedTools.add(tool.id)
+        if (op === "OR") {
+          for (const tag of rule.tags) {
+            const ids = tagIndex.get(tag)
+            if (!ids) continue
+            for (const id of ids) includedTools.add(id)
+          }
+        } else {
+          const uniqueTags = new Set(rule.tags)
+          const postingSets = []
+          let missingTag = false
+          for (const tag of uniqueTags) {
+            const ids = tagIndex.get(tag)
+            if (!ids) {
+              missingTag = true
+              break
+            }
+            postingSets.push(ids)
+          }
+          if (!missingTag && postingSets.length > 0) {
+            postingSets.sort((a, b) => a.size - b.size)
+            const [smallest, ...rest] = postingSets
+            for (const id of smallest) {
+              if (rest.every(set => set.has(id))) {
+                includedTools.add(id)
+              }
+            }
           }
         }
       }

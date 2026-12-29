@@ -8,29 +8,58 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const rootDir = join(__dirname, "..")
 
+const registryValidatorCache = new WeakMap()
+const featuredValidatorCache = new WeakMap()
+
+function createRegistryAjv() {
+  const ajv = new Ajv({ strict: false, allErrors: true })
+  addFormats(ajv)
+  return ajv
+}
+
+function createFeaturedAjv() {
+  return new Ajv({ strict: false })
+}
+
+function getCompiledValidator(schema, cache, createAjv) {
+  if (typeof schema !== "object" || schema === null) {
+    return createAjv().compile(schema)
+  }
+  let validate = cache.get(schema)
+  if (!validate) {
+    validate = createAjv().compile(schema)
+    cache.set(schema, validate)
+  }
+  return validate
+}
+
 export function validateRegistryData(registry, schema, options = {}) {
   const { featured = null, featuredSchema = null, bundles = [] } = options
   const errors = []
 
-  const ajv = new Ajv({ strict: false, allErrors: true })
-  addFormats(ajv)
-
-  const validateSchema = ajv.compile(schema)
+  const validateSchema = getCompiledValidator(
+    schema,
+    registryValidatorCache,
+    createRegistryAjv
+  )
   if (!validateSchema(registry)) {
     return {
       valid: false,
-      schemaErrors: validateSchema.errors || [],
+      schemaErrors: [...(validateSchema.errors || [])],
       invariantErrors: []
     }
   }
 
   if (featured !== null && featuredSchema !== null) {
-    const ajvFeatured = new Ajv({ strict: false })
-    const validateFeatured = ajvFeatured.compile(featuredSchema)
+    const validateFeatured = getCompiledValidator(
+      featuredSchema,
+      featuredValidatorCache,
+      createFeaturedAjv
+    )
     if (!validateFeatured(featured)) {
       return {
         valid: false,
-        schemaErrors: validateFeatured.errors || [],
+        schemaErrors: [...(validateFeatured.errors || [])],
         invariantErrors: []
       }
     }
