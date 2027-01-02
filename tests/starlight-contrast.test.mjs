@@ -242,7 +242,10 @@ describe("starlight-custom.css WCAG 2.2 contrast (>= 4.5:1)", () => {
     assert.match(searchAstro, /new MutationObserver\(syncStatus\)/)
     assert.match(searchAstro, /characterData:\s*true/)
     assert.match(searchAstro, /liveStatus\.textContent\s*=\s*nextMessage/)
-    assert.doesNotMatch(searchAstro, /setAttribute\(['"]role['"],\s*['"]status['"]\)/)
+    assert.doesNotMatch(
+      searchAstro,
+      /setAttribute\(['"]role['"],\s*['"]status['"]\)/
+    )
     assert.doesNotMatch(searchAstro, /setAttribute\(['"]aria-live['"]/)
   })
 })
