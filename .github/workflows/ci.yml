@@ -14,28 +14,18 @@ on:
       - "package-lock.json"
       - ".github/workflows/**"
       - "atlas/**"
+      - "site/**"
   pull_request:
-    paths:
-      - "registry.json"
-      - "schema/**"
-      - "bundles/**"
-      - "scripts/**"
-      - "tests/**"
-      - "eslint.config.mjs"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/**"
-      - "atlas/**"
+    branches: [main]
   schedule:
     - cron: "0 0 * * 1" # Weekly on Monday
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
