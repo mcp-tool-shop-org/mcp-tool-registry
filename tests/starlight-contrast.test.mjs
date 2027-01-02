@@ -199,4 +199,34 @@ describe("starlight-custom.css WCAG 2.2 contrast (>= 4.5:1)", () => {
       }
     }
   })
+
+  it("meets 3.0:1 non-text contrast for dark and light hairlines and scopes CI concurrency to PRs", () => {
+    for (const [mode, block, bgHex] of [
+      ["dark", darkBlock, "#09090b"],
+      ["dark-raised", darkBlock, "#18181b"],
+      ["light", lightBlock, "#ffffff"],
+      ["light-nav", lightBlock, "#fafafa"]
+    ]) {
+      for (const token of [
+        "--sl-color-hairline",
+        "--sl-color-hairline-light"
+      ]) {
+        const ratio = contrastRatio(block.tokens[token], bgHex)
+        assert.ok(
+          ratio >= 3.0,
+          `${mode} ${token} (${block.tokens[token]}) on ${bgHex} contrast ${ratio.toFixed(2)}:1 < 3.0:1`
+        )
+      }
+    }
+    const ciYml = readFileSync(
+      join(__dirname, "..", ".github", "workflows", "ci.yml"),
+      "utf8"
+    )
+    assert.match(
+      ciYml,
+      /cancel-in-progress:\s*\$\{\{\s*github\.event_name\s*==\s*'pull_request'\s*\}\}/
+    )
+    assert.doesNotMatch(ciYml, /cancel-in-progress:\s*true/)
+    assert.match(ciYml, /permissions:\s*\{\}/)
+  })
 })
