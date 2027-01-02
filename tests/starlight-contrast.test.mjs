@@ -229,4 +229,20 @@ describe("starlight-custom.css WCAG 2.2 contrast (>= 4.5:1)", () => {
     assert.doesNotMatch(ciYml, /cancel-in-progress:\s*true/)
     assert.match(ciYml, /permissions:\s*\{\}/)
   })
+
+  it("mounts a persistent Starlight Search live status region mirroring Pagefind messages", () => {
+    const searchAstro = readFileSync(
+      join(__dirname, "..", "site", "src", "components", "Search.astro"),
+      "utf8"
+    )
+    assert.match(searchAstro, /data-st-search-status/)
+    assert.match(searchAstro, /role="status"/)
+    assert.match(searchAstro, /aria-live="polite"/)
+    assert.match(searchAstro, /aria-atomic="true"/)
+    assert.match(searchAstro, /new MutationObserver\(syncStatus\)/)
+    assert.match(searchAstro, /characterData:\s*true/)
+    assert.match(searchAstro, /liveStatus\.textContent\s*=\s*nextMessage/)
+    assert.doesNotMatch(searchAstro, /setAttribute\(['"]role['"],\s*['"]status['"]\)/)
+    assert.doesNotMatch(searchAstro, /setAttribute\(['"]aria-live['"]/)
+  })
 })
